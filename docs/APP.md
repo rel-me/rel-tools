@@ -1752,10 +1752,11 @@ edits preserve Session IDs, navigation, cookies, logins, and site data. An expli
 shared group uses one configuration for all its members. Configuration updates
 preserve the selected Project and Session.
 
-Loaded pages show **Browser configuration changed. Reload to apply.** Choose
-**Reload** when ready to apply the new browser configuration. Identity diagnostics
-and the copyable User-Agent are in **Browser Identity**. Its confirmed reset
-controls can restore Profile values and clear a saved Session User-Agent override.
+REL automatically reloads open pages when a change requires a new browser
+context. It waits for active browser requests to finish and keeps network pause
+in effect for paused Sessions. Identity diagnostics and the copyable User-Agent
+are in **Browser Identity**. Its confirmed reset controls can restore Profile
+values and clear a saved Session User-Agent override.
 
 Editing a saved Profile changes the template for future Sessions. Use explicit
 Profile configuration reapply to copy all its settings to an existing Session,

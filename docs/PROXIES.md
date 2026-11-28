@@ -259,10 +259,9 @@ confirm to apply it, or cancel to keep the existing route. Filter and Browser
 Identity values use the same confirmed reset control. A reset for an explicit
 shared group affects all its Sessions.
 
-When REL shows **Browser configuration changed. Reload to apply.**, choose
-**Reload** when ready. Session cookies and storage are preserved. Existing
-connections can continue on their old route until they close; verify the exit
-IP after applying the change.
+REL automatically reloads open pages when a proxy change requires a new browser
+context. Session cookies and storage are preserved, and paused Sessions stay
+paused.
 
 To create a Session with a proxy already selected, open **File → Create Session
 from Profile** and choose its **Proxy**. **New Proxy…** opens the proxy editor
@@ -435,8 +434,7 @@ connection and requires a MASQUE-capable client.
 New Oxylabs configurations default to MASQUE enabled when the setting is omitted.
 An explicit `oxylabs_masque_enabled: false` disables it, including for residential
 proxies. The saved choice survives unrelated edits, restart, and transfers.
-After saving, open pages show a configuration banner; choose **Reload** to apply
-the changed transport.
+REL automatically reloads open pages to apply the changed transport.
 
 Keep the TCP upstream set to `pr.oxylabs.io:7777` with the Oxylabs provider enabled.
 REL sends UDP traffic through `masque.oxylabs.io:50000` using authenticated HTTP/3
