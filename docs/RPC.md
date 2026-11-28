@@ -1501,7 +1501,7 @@ Proxy create/update requests accept a `tls` object, also returned on proxy resou
 
 Use `system` to clear additional roots. Omission on create selects system trust; omission on update preserves the existing setting. `bright_data` requires `brd.superproxy.io:44445`. `custom` requires a PEM bundle with 1–16 CA certificates and a maximum size of 64 KiB. Unknown modes/fields, malformed certificates, private keys, leaf certificates and inconsistent provider endpoints are rejected before updating the proxy. Normal hostname, validity and chain verification stays enabled.
 
-Session resources additionally contain `proxy_ca_certificates`, a derived array of base64 DER CA certificates from the assigned proxy. Direct sessions return an empty array. This is read-only session metadata; configure trust on the proxy. Updating proxy certificates synchronizes affected open sessions. Empty browsers apply the changes automatically; browsers with page state show a configuration banner and recreate their browser views when the user chooses Reload. Proxy/profile transfer format version 3 stores the TLS configuration; versions 1 and 2 remain readable and default to system trust.
+Session resources additionally contain `proxy_ca_certificates`, a derived array of base64 DER CA certificates from the assigned proxy. Direct sessions return an empty array. This is read-only session metadata; configure trust on the proxy. Updating proxy certificates synchronizes affected open sessions. REL applies the changes automatically, recreating the affected browser contexts with their existing Session storage. Proxy/profile transfer format version 3 stores the TLS configuration; versions 1 and 2 remain readable and default to system trust.
 
 ## Webhooks
 
@@ -1791,13 +1791,12 @@ method and route, without transcript or draft bodies. Database schema upgrades
 are transactional, and newer unsupported database schemas are left untouched.
 
 
-### Pending browser configuration
+### Automatic browser configuration reload
 
-While an open session has configuration changes waiting for Reload, browser
-automation reports `BROWSER_UNAVAILABLE` with a message asking you to reload, instead of running
-with the previous browser configuration. Choose **Reload** in REL to apply the
-saved changes, then retry. Saving configuration and pausing network activity
-remain available while a reload is pending.
+When a Session configuration change requires a new browser context, REL waits
+for active requests to finish and reloads the affected open pages. New browser
+requests wait for the context handoff within their timeout. Session IDs, stored
+site data, and network pause state are preserved.
 
 ## Session lifetimes and keepalive
 
