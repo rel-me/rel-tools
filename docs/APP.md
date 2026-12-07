@@ -1,8 +1,13 @@
 # REL app
 
-The macOS app owns REL's embedded Chromium runtime, persistent Sessions, browser
-Profiles, and AI chat. Keep REL running whenever local clients or scheduled
-prompts need to use it.
+REL is a customizable Chromium browser for macOS. A Session keeps its cookies,
+logins, and site data on your Mac. You can give each independent Session its
+own proxy and choose a browser identity designed to reduce fingerprinting.
+Save reusable settings as a Profile and apply it when you create a Session.
+
+The app owns the Chromium runtime and exposes the same visible browser to local
+clients and AI agents. Keep REL running whenever clients or scheduled prompts
+need to use it.
 
 REL's embedded browser includes the Clark Browser and ungoogled-Chromium patch
 sets. The privacy layer removes built-in Google service integrations and

@@ -1,6 +1,6 @@
 ---
 title: REL documentation
-description: Install REL agent plugins, use the CLI or MCP, connect through RPC v1, and work with the Rust or Ruby SDK.
+description: Configure persistent Chromium sessions on macOS with per-session proxies and fingerprinting protections, then automate with REL tools.
 editUrl: false
 lastUpdated: false
 prev: false
@@ -9,8 +9,13 @@ next: false
 
 import { Card, CardGrid } from '@astrojs/starlight/components';
 
-Keep persistent Chromium sessions on your Mac and access them from Codex,
-Claude Code, MCP, the CLI, a local API, or the Rust and Ruby clients.
+REL is a customizable Chromium browser for macOS. Keep logins and site data in
+separate, persistent [Sessions](/sessions/), choose a [proxy](/proxies/) for each
+independent Session, and use [browser identities](/app/#browser-identity)
+designed to reduce fingerprinting. Save recurring settings in a Profile.
+
+Work in the visible browser, connect an AI agent over [MCP](/mcp/), or
+automate from the [CLI](/cli/), [Python](/playwright/), or [local API](/rpc/).
 
 ## Start with one command
 
@@ -43,11 +48,10 @@ same capability.
 
 ## Configure per-session proxies
 
-Give each browser Session a separate proxy assignment. Add an Oxylabs, Bright
-Data, Decodo, IPRoyal, or custom HTTP proxy in REL, then select its alias in the
-Session or use it from Codex and the CLI. Explicitly grouped Sessions share
-routing; using the same Profile alone does not share browser state. Proxy use
-requires REL Pro.
+Give each independent Session its own proxy. Add a provider such as Bright Data
+or Webshare, or configure a custom endpoint. Select the proxy in the app or use
+its alias from the CLI. Explicitly grouped Sessions share routing. REL Free
+includes one saved proxy, and REL Pro supports multiple proxies.
 
 [Configure proxies →](/proxies/)
 
