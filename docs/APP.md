@@ -20,7 +20,7 @@ preserves website login state; it does not enable Chromium's password manager
 or guarantee that every sign-in flow is compatible.
 
 After restart, REL opens each saved Chromium profile on first use. Reading
-cookies, including **Copy Cookies from** in a Profile's settings, or requesting
+cookies, including **Copy Session** in a Profile's settings, or requesting
 Session statistics opens that Session's existing storage and waits for Chromium
 to become ready. You do not need to visit a page first. An unopened Session is
 not an empty Session.
@@ -613,11 +613,17 @@ Profile’s startup cookies and preserves saved passwords. Existing Sessions ret
 new Sessions, not configuration reapply. In a new Profile, the cookie file
 takes the place of another browser data source. Removing a selected file before saving cancels that selection.
 
-When editing a Profile with active Sessions, **Copy Cookies from** appears below
-**Starting cookies**. Choose one of that Profile’s Sessions to save all its cookies
-as the Profile’s starting cookies when saving. REL captures a snapshot for future Sessions without resetting the source
-Session. Choosing a Session clears the file selection, and choosing a file clears
-the Session selection. A Session that closes before saving produces an error.
+In **Edit Profile**, use **Starting cookies → Copy Session** to select a source
+Session. The picker lists Sessions using that Profile whose own browser identity
+can run on the current engine. If you need cookies from a Session that requires
+the other engine, open that Session with its required engine and export its
+cookies from **Site Data**. You can then import the file into the Profile.
+
+When you save, REL captures all cookies from the selected Session for future
+Sessions and leaves the source Session as it was. Choosing a Session clears the
+file selection, and choosing a file clears the Session selection. If the selected
+Session becomes unavailable before saving, choose another source or use **Cancel
+Cookie Change**.
 Both sources are copied into REL’s Application Support data directory as encrypted
 Chromium profile storage, using the runtime’s Keychain safe-storage key. REL keeps
 no plaintext copy of an imported file. The source Session remains independent of
