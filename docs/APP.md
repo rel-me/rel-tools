@@ -233,7 +233,16 @@ browsers. Cookie saves overlap in small batches to reduce the wait when many
 Sessions are open. Quit retains its four-second deadline for asynchronous
 cleanup; it does not wait indefinitely for a stalled browser.
 
-### Debug app lifetime
+### Local Debug permissions and lifetime
+
+Finder and the Dock show the PR number, for example `RELDebug933` for manual
+use or `RELDebug933Agent` for automated verification. On main, the names are
+`RELDebug` and `RELDebugAgent`. These local builds use the same `RELDebug`
+executable, `me.rel.RELDebug` bundle identifier, and Apple Development signing
+identity so macOS can retain permission grants. Each checkout and runtime kind
+has its own preferences, credentials, and browser data. If you have multiple
+Apple Development identities, set `REL_DEV_CODE_SIGN_IDENTITY` to the certificate's
+exact name or SHA-1 fingerprint when building.
 
 RELDebug stays running when you start it manually from Finder, Dock, a Run
 action, or `make dev-open`. Closing its window leaves it running; quit from the
