@@ -1273,22 +1273,21 @@ archive or a replacement input for the archive APIs.
 ## AI models
 
 Open **REL → Settings… → Models**, or the main window's **Models** button.
-REL uses the same single Models page and provider editor as Fritz. Use **+** to
-add a provider, double-click a row to edit it, and use the **…** menu to refresh,
-import, export, or choose the default provider. There is no separate Local Models
-page or Providers tab.
+Use **Add Provider (+)** to add a provider and double-click a row to edit it.
+Use **Import and Export (…)** to transfer provider configurations and
+**Download Models** to browse models available for download.
 
-The table shows provider names, readiness, local/default badges, and available
-models. The provider picker groups LLM and System One decision services, with
-local and remote filters. **Fritz** supplies native local LLMs; **Ollaya** supplies
-local decision models; **TypeSafe AI** supplies hosted Jev decisions. Decision
+The table shows provider names, readiness, local badges, and available models.
+The provider picker groups LLM and System One decision services, with local and
+remote filters. **Fritz** supplies native local LLMs, **Ollaya** supplies local
+decision models, and **TypeSafe AI** supplies hosted Jev decisions. Decision
 models cannot become the chat default.
 
-The Fritz editor includes its model catalog, download progress and cancellation,
-model status, **Start**/**Stop**, **Show in Finder**, and the **First use** or
-**App start** policy. Ollama connects to an existing Ollama server. Manage its
-weights in Ollama and refresh Models to discover them. Provider records and
-native model management are owned by Fritz; adding providers has no REL-specific
+The Fritz editor shows model status and download progress. Use **Start** and
+**Stop** to control the local model service, and **Show in Finder** to locate
+downloaded weights. Ollama connects to an existing Ollama server. Manage its
+weights in Ollama and use **Refresh Models** in the provider editor to discover
+them. Fritz manages provider records and native models. REL sets no additional
 provider limit.
 
 In the Profile editor, choose **Default model**, with reasoning effort and speed
@@ -1305,8 +1304,8 @@ provider again. Keys created solely by the 0.1.99 Beta helper, or by another app
 may still need explicit Keychain permission.
 
 For a new Chat, a session Profile's explicit model takes precedence. Otherwise
-REL uses the most recently selected available model, then the default provider's
-explicitly configured model. If the default OpenAI provider has no explicit
+REL uses the most recently selected available model, then a saved default
+provider's explicitly configured model. If that OpenAI provider has no explicit
 model, REL prefers its newest available general-purpose GPT generation, using
 the shortest model alias within that generation. Legacy completion models such
 as `babbage-002` and `davinci-002` are excluded from automatic selection and
