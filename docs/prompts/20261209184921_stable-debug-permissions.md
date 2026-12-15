@@ -9,3 +9,9 @@ Verify this with actual staged builds from two worktrees. Check their displayed 
 Follow REL’s repository instructions, update the relevant tests and developer docs, and open a PR. Report what you verified in the running apps and any remaining blockers.
 
 Delegated prompt: Monitor this PR, diagnose and fix CI failures, and report final check results.
+
+Update from origin...
+
+Update to use the latest fritz and support all it's local models etc.
+
+Delegated prompt: Monitor the companion rel-tools documentation PR and report any failures.

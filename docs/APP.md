@@ -1862,10 +1862,15 @@ selection before another message can be sent; no companion is selected implicitl
 
 ### Installed local chat models
 
-Open **Models → + → Fritz** to choose a native LLM, or edit an existing Fritz
-connection. Use the shared catalog's memory and size filters, select a model,
-and choose **Download**. The installer shows progress and supports cancellation
-and retry. Chats never download weights automatically.
+Choose a local chat model in Chat, the project editor, or the action editor.
+The picker includes Fritz’s downloadable models and imported local chat models,
+even before you configure a provider. Select **Download** to install missing
+weights or **Use Model** to set up an installed model. Closing setup before
+saving keeps your previous selection.
+
+Open **Models** to filter the local catalog by memory and size, manage
+downloads, or edit an existing connection. Decision models have their own
+catalog for Ollaya.
 
 Fritz owns native inference, installation, and the local service. REL retains
 its browser tools, response budgets, and conversation history. REL supplies its
