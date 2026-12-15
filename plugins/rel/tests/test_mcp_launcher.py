@@ -68,8 +68,17 @@ class MCPLauncherTests(unittest.TestCase):
         self.env["REL_APP_PATH"] = str(self.custom_app)
         self.assert_adapter("newer")
 
+    def test_numbered_beta_after_minimum_is_accepted(self):
+        self.install(self.custom_app, "beta", "0.1.190-beta.1")
+        self.env["REL_APP_PATH"] = str(self.custom_app)
+        self.assert_adapter("beta")
+
     def test_invalid_adapter_version_is_rejected(self):
-        for version in ["", "0.1", "0.1.156-beta", "garbage", "0.1.156\n0.1.155"]:
+        for version in [
+            "", "0.1", "0.1.156-beta", "garbage", "0.1.156\n0.1.155",
+            "0.1.156-beta.1", "0.1.190-beta.0", "0.1.190-beta.01",
+            "0.1.190-beta.1.2", "0.1.190-beta.x", "0.1.190-rc.1",
+        ]:
             with self.subTest(version=version):
                 adapter = self.custom_app / "Contents/Resources/rel-mcp"
                 if adapter.exists():

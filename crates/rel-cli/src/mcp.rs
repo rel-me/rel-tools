@@ -44,13 +44,26 @@ pub(crate) fn serve_stdio(client: RelClient, server_version: &str) -> Result<(),
 }
 
 fn require_supported_runtime(version: &str) -> Result<(), String> {
-    let parts = version
+    let (base, beta) = match version.split_once("-beta.") {
+        Some((base, number))
+            if !number.is_empty()
+                && !number.starts_with('0')
+                && number.bytes().all(|b| b.is_ascii_digit()) =>
+        {
+            (base, true)
+        }
+        _ => (version, false),
+    };
+    let parts = base
         .split('.')
         .map(str::parse::<u32>)
         .collect::<Result<Vec<_>, _>>();
     if let Ok(parts) = parts {
-        if parts.len() == 3 && (parts[0], parts[1], parts[2]) >= (0, 1, 156) {
-            return Ok(());
+        if let [major, minor, patch] = parts[..] {
+            let base = (major, minor, patch);
+            if base > (0, 1, 156) || (base == (0, 1, 156) && !beta) {
+                return Ok(());
+            }
         }
     }
     Err(format!("REL 0.1.156 or later is required; local runtime reports {version}. Update REL and restart the MCP connection."))
@@ -2444,10 +2457,22 @@ mod tests {
             );
             assert!(tool["inputSchema"]["properties"].get("group").is_none());
         }
-        for version in ["0.1.156", "0.1.158", "0.2.0", "1.0.0"] {
+        for version in ["0.1.156", "0.1.158", "0.1.190-beta.1", "0.2.0", "1.0.0"] {
             assert!(require_supported_runtime(version).is_ok());
         }
-        for version in ["0.1.155", "0.0.999", "0.1", "0.1.156-beta", "unknown"] {
+        for version in [
+            "0.1.155",
+            "0.0.999",
+            "0.1",
+            "0.1.156-beta",
+            "unknown",
+            "0.1.156-beta.1",
+            "0.1.190-beta.0",
+            "0.1.190-beta.01",
+            "0.1.190-beta.1.2",
+            "0.1.190-beta.x",
+            "0.1.190-rc.1",
+        ] {
             assert!(require_supported_runtime(version).is_err());
         }
     }

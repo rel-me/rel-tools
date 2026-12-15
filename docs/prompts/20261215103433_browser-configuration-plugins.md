@@ -10,3 +10,7 @@ Then use REL and see if you can find any bugs.
 ## Delegated prompt for GPT-6 Luna
 
 Monitor the PR for codex/gabriel/rel-plugin-checks in rel-me/rel-tools with gh until CI finishes. Use /Users/gabe/.codex/worktrees/7d63/rel-tools. Fix failures caused by this change, verify, commit and push fixes and monitor again. Preserve unrelated changes. Do not merge or deploy. Report results and blockers.
+
+## Monitoring after the beta compatibility fix
+
+Monitor the PR for codex/gabriel/rel-plugin-checks in rel-me/rel-tools with gh until CI finishes. Use /Users/gabe/.codex/worktrees/7d63/rel-tools. Fix failures caused by this change, verify, commit and push fixes and monitor again. Preserve unrelated changes. Do not merge or deploy. Report results and blockers.

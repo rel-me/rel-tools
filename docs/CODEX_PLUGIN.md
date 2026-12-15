@@ -44,7 +44,8 @@ creation option, and REL has no public Session reset API. See
 - a Codex release with plugin marketplace support.
 
 The launcher requires adapter version 0.1.156 or later and the
-`rel-project-sessions-v1` API contract. An unsupported adapter stops with an
+`rel-project-sessions-v1` API contract. Numbered betas of later versions,
+such as `0.1.190-beta.1`, meet the version requirement. An unsupported adapter stops with an
 update instruction before exposing tools. Operational calls reject older local
 runtimes as well. Restart the MCP connection after updating the plugin or app.
 
