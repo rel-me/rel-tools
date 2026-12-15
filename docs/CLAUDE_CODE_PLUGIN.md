@@ -68,6 +68,10 @@ Restart Claude Code after installation. If an interactive installation asks for
 MCP approval or reports that a reload is required, approve the local REL server
 and run `/reload-plugins`.
 
+Check the installed plugin with `claude plugin details rel@rel`. Look for the
+`REL` MCP server and the `rel-browser` skill in the component inventory.
+This checks plugin discovery. Use the connection check below to test the app.
+
 ## What the plugin adds
 
 The plugin contains:
