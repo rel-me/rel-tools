@@ -5,9 +5,12 @@ logins, and site data on your Mac. You can give each independent Session its
 own proxy and choose a browser identity designed to reduce fingerprinting.
 Save reusable settings as a Profile and apply it when you create a Session.
 
-The app owns the Chromium runtime and exposes the same visible browser to local
-clients and AI agents. Keep REL running whenever clients or scheduled prompts
-need to use it.
+Sessions are isolated by default, even when you use the same Profile.
+To share cookies, site data, browser identity, and routing, explicitly group
+[Sessions](SESSIONS.md) when you create them.
+
+Use the [Codex plugin](CODEX_PLUGIN.md) or [Claude Code plugin](CLAUDE_CODE_PLUGIN.md)
+to connect an agent to REL. Keep REL running for scheduled prompts.
 
 REL's embedded browser includes the Clark Browser and ungoogled-Chromium patch
 sets. The privacy layer removes built-in Google service integrations and

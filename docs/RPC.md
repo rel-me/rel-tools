@@ -1501,7 +1501,7 @@ Proxy create/update requests accept a `tls` object, also returned on proxy resou
 
 Use `system` to clear additional roots. Omission on create selects system trust; omission on update preserves the existing setting. `bright_data` requires `brd.superproxy.io:44445`. `custom` requires a PEM bundle with 1–16 CA certificates and a maximum size of 64 KiB. Unknown modes/fields, malformed certificates, private keys, leaf certificates and inconsistent provider endpoints are rejected before updating the proxy. Normal hostname, validity and chain verification stays enabled.
 
-Session resources additionally contain `proxy_ca_certificates`, a derived array of base64 DER CA certificates from the assigned proxy. Direct sessions return an empty array. This is read-only session metadata; configure trust on the proxy. Updating proxy certificates synchronizes affected open sessions. REL applies the changes automatically, recreating the affected browser contexts with their existing Session storage. Proxy/profile transfer format version 3 stores the TLS configuration; versions 1 and 2 remain readable and default to system trust.
+Configure trust on the proxy. Public Session resources identify the route with `proxy_alias`. REL derives the certificate list internally for the browser context. Updating proxy certificates synchronizes affected open sessions. REL applies the changes automatically, recreating the affected browser contexts with their existing Session storage. Proxy/profile transfer format version 3 stores the TLS configuration; versions 1 and 2 remain readable and default to system trust.
 
 ## Webhooks
 

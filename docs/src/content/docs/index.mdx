@@ -9,13 +9,20 @@ next: false
 
 import { Card, CardGrid } from '@astrojs/starlight/components';
 
-REL is a customizable Chromium browser for macOS. Keep logins and site data in
-separate, persistent [Sessions](/sessions/), choose a [proxy](/proxies/) for each
-independent Session, and use [browser identities](/app/#browser-identity)
-designed to reduce fingerprinting. Save recurring settings in a Profile.
+REL is a configurable Chromium browser for macOS. Each [Session](/sessions/)
+keeps its own cookies, logins, and site data by default. You can stay signed
+in to two accounts on the same site without switching profiles.
 
-Work in the visible browser, connect an AI agent over [MCP](/mcp/), or
-automate from the [CLI](/cli/), [Python](/playwright/), or [local API](/rpc/).
+Choose a [proxy](/proxies/) for each independent Session and a
+[browser identity](/app/#browser-identity) to reduce fingerprinting.
+Save those settings in a Profile to reuse them without sharing logins.
+To share browser state, explicitly group the Sessions when you create them.
+
+## Connect your tools
+
+Install the [Codex plugin](/codex-plugin/) or [Claude Code plugin](/claude-code-plugin/)
+to use REL Sessions from your agent. Other clients can connect over
+[MCP](/mcp/), the [CLI](/cli/), [Python](/playwright/), or the [local API](/rpc/).
 
 ## Start with one command
 
@@ -67,11 +74,6 @@ includes one saved proxy, and REL Pro supports multiple proxies.
     Use one JSON contract for clicks, waits, text entry, named keys, and selections from every REL client.
 
     [Open the Actions reference →](/actions/)
-  </Card>
-  <Card title="Install an agent plugin">
-    Add the shared REL plugin to load its MCP server and browser workflow guidance automatically.
-
-    [Install for Codex →](/codex-plugin/) · [Install for Claude Code →](/claude-code-plugin/)
   </Card>
   <Card title="Diagnose navigation failures">
     Inspect a running operation without blocking it, follow bounded session traces,
