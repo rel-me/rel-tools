@@ -14,3 +14,11 @@ Monitor the PR for codex/gabriel/rel-plugin-checks in rel-me/rel-tools with gh u
 ## Monitoring after the beta compatibility fix
 
 Monitor the PR for codex/gabriel/rel-plugin-checks in rel-me/rel-tools with gh until CI finishes. Use /Users/gabe/.codex/worktrees/7d63/rel-tools. Fix failures caused by this change, verify, commit and push fixes and monitor again. Preserve unrelated changes. Do not merge or deploy. Report results and blockers.
+
+## Monitoring follow-up
+
+Run gh pr checks 276 --repo rel-me/rel-tools --watch --interval 15 from the default working directory. Wait for the command to complete and report final results. No checkout needed for monitoring.
+
+## Monitoring after the CLI guide changes
+
+Monitor rel-me/rel-tools PR #276 after the CLI guide changes. Run gh pr checks 276 --repo rel-me/rel-tools --watch --interval 15 from the current directory until it finishes. Fix failures caused by these changes in the sibling rel-tools checkout, verify and push any fixes, then monitor again. Do not merge or deploy.

@@ -41,7 +41,7 @@ that order. An invalid override reports an error without falling back. For a
 custom location:
 
 ```sh
-REL_APP_PATH="/Volumes/Apps/REL.app" rel navigate https://example.com
+REL_APP_PATH="/Volumes/Apps/REL.app" rel navigate https://example.com --project-id ProjectDefault
 ```
 
 ## Commands
@@ -246,7 +246,7 @@ To pin a sequence while another shell or process may create sessions, export an
 ID and optional default URL under REL's standard environment variables:
 
 ```sh
-session_id="$(rel session create --name Research --id-only)"
+session_id="$(rel session create --project-id ProjectDefault --name Research --id-only)"
 export REL_SESSION_ID="$session_id"
 export REL_SESSION_URL="https://example.com"
 
@@ -348,11 +348,12 @@ synthesizes a local process report when the agent is unavailable.
 
 ## Shorthand page workflow
 
-For sequential automation that does not need to manage page or session IDs:
+Create a Session in the default Project and reuse it across commands:
 
 ```sh
+export REL_SESSION_ID="$(rel session create --project-id ProjectDefault --id-only)"
 rel navigate https://example.com
-rel perform '[{"action":"wait-for","selector":"button.more"},{"action":"click","selector":"button.more"},{"action":"wait","seconds":0.5}]'
+rel perform '[{"action":"wait-for","selector":"h1"}]'
 rel capture > final.html
 ```
 
@@ -607,7 +608,7 @@ rel profile create --name Research --proxy research-isp \
   --viewport desktop --browser-identity private
 
 # 3. Open a page using that profile
-rel navigate https://rel.me/proxy-test --profile Research
+rel navigate https://rel.me/proxy-test --project-id ProjectDefault --profile Research
 ```
 
 Install the CLI from **REL → Settings… → General → Install Command Line**.
@@ -618,7 +619,7 @@ port `8001` selects the first allocated IP. It uses ordinary HTTP proxy
 forwarding, without residential sticky-session or MASQUE options. Use the
 endpoint and credentials for your purchased product. The target page reports
 the IP and country observed by the website. To try a direct connection first,
-run `rel navigate https://example.com` without a proxy.
+run `rel navigate https://example.com --project-id ProjectDefault` without a proxy.
 
 `profile create` requires a unique, nonempty `--name`. `--proxy ALIAS` selects a
 saved proxy; omission uses direct networking. `--viewport` accepts `fitWindow`,
@@ -760,8 +761,8 @@ inactivity timeout when creating a session, or explicitly choose an indefinite
 lifetime:
 
 ```sh
-rel session create --lifetime 300 --id-only
-rel session create --lifetime indefinite --id-only
+rel session create --project-id ProjectDefault --lifetime 300 --id-only
+rel session create --project-id ProjectDefault --lifetime indefinite --id-only
 rel session ping Session1
 ```
 
