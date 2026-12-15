@@ -22,3 +22,7 @@ Run gh pr checks 276 --repo rel-me/rel-tools --watch --interval 15 from the defa
 ## Monitoring after the CLI guide changes
 
 Monitor rel-me/rel-tools PR #276 after the CLI guide changes. Run gh pr checks 276 --repo rel-me/rel-tools --watch --interval 15 from the current directory until it finishes. Fix failures caused by these changes in the sibling rel-tools checkout, verify and push any fixes, then monitor again. Do not merge or deploy.
+
+## Monitoring after verifying the example on REL
+
+Monitor rel-me/rel-tools PR #276 at the latest commit with gh pr checks 276 --repo rel-me/rel-tools --watch --interval 15. Wait until all checks finish, fix any failures caused by these changes, and report the result. Do not merge or deploy.

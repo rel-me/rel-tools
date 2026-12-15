@@ -352,8 +352,8 @@ Create a Session in the default Project and reuse it across commands:
 
 ```sh
 export REL_SESSION_ID="$(rel session create --project-id ProjectDefault --id-only)"
-rel navigate https://example.com
-rel perform '[{"action":"wait-for","selector":"h1"}]'
+rel navigate https://rel.me --timeout 15
+rel perform '[{"action":"wait-for","selector":"#features","timeout":5}]' --timeout 10
 rel capture > final.html
 ```
 
