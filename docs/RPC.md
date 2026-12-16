@@ -500,6 +500,9 @@ explicit page IDs.
 
 ### Screenshots
 
+All identities support screenshots and image-based observations. On Native,
+the only REL change to upstream CEF is the screenshot capture method.
+
 Capture the visible viewport of the current shorthand page with
 `POST /v1/screenshot`, or use `POST /v1/pages/{page_id}/screenshot` for an
 explicit attached page:
@@ -1468,7 +1471,7 @@ selection commands.
 Custom saves an explicit `overrides` list, including when all controls are on or
 off, and therefore reopens as Custom. Private and Chrome use the omitted-list full
 preset; selecting either resets custom values while retaining the Session seed.
-Native saves a null fingerprint and requires the verified upstream CEF engine.
+Native saves a null fingerprint and requires the verified Native CEF engine.
 It does not merely disable controls on the patched engine. Engine selection is a
 build/restart choice; incompatible identity/engine combinations fail explicitly.
 A compatible identity change recreates the Session's context, not the engine.

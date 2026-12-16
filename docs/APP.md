@@ -702,9 +702,9 @@ requiring a saved Profile.
 
 **Private** enables the full privacy preset. **Chrome** starts from Private and
 adds a Chrome-like browser identity while retaining its protections. **Native**
-is the separate upstream CEF baseline, without REL's Chromium source patches.
-CEF's own upstream embedding integration and required REL host integration remain;
-it is not a standalone Google Chrome installation. Passing every applicable
+uses upstream Chromium defaults and CEF’s embedding integration. Its only REL
+source patch adds screenshot capture to CEF. Native excludes the privacy and
+identity patches. Passing every applicable
 fingerprinting goal is the Private identity's objective, not a universal guarantee.
 
 **Custom** lets you modify a copy of an identity. Choose **Custom** or
@@ -733,10 +733,9 @@ choose an explicit accepted Chrome version or follow the bundled engine version.
 
 CEF loads once per app process. Native and Private-derived identities therefore
 require separate engine builds and an app restart in this implementation.
-Private, Chrome and Custom run on the patched engine. Native runs on the exact
-upstream CEF engine. Unsupported combinations fail explicitly before browser
-creation; disabling all Custom controls does not turn the patched engine into an
-unpatched baseline.
+Private, Chrome and Custom run on the Private engine. Native requires the
+separate Native build. REL rejects incompatible combinations before browser
+creation. Disabling all Custom controls leaves the Private engine in place.
 
 Upstream Native preserves the current page, cookies and browser storage, but does
 not restore the saved Back/Forward stack across app restarts. That restoration
@@ -746,14 +745,14 @@ previous saved page. Private, Chrome and Custom retain the patched restoration.
 For development, select the engine through the supported app build entry point:
 
 ```sh
-REL_CEF_VARIANT=private make dev-agent-open
-REL_CEF_VARIANT=native REL_ENABLE_DEBUG_NOTIFICATIONS=1 make dev-agent-open
+REL_CEF_VARIANT=private mise dev-agent-open
+REL_CEF_VARIANT=native REL_ENABLE_DEBUG_NOTIFICATIONS=1 mise dev-agent-open
 ```
 
 These commands require the REL source checkout and its documented Debug build
-setup. The Native build verifies an exact upstream artifact and does not replace
-the patched artifact. Its browser files are separate from the patched engine's
-files. Native uses Chromium's default Safe Storage Keychain item, so macOS may
+setup. The Native build verifies its own pinned screenshot-capable CEF
+framework. Both the SDK and browser files stay separate from Private.
+Native uses Chromium's default Safe Storage Keychain item, so macOS may
 request authorization. No browser-profile data is imported by switching engines.
 When the last Native Session closes, logical ownership ends immediately; orphaned
 Native storage is physically removed on the next Native startup after Chromium
