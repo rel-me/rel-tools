@@ -285,9 +285,6 @@ overall navigation and readiness budget. Cancellation covers the combined
 operation and preserves page/session ownership. Leaving `wait_for` as `None`
 preserves existing navigation behavior.
 
-[Screenshots](RPC.md#screenshots) require the Private engine. With Native,
-use semantic observations for page inspection.
-
 Take a visual capture from the same current page with `ScreenshotRequest`, or
 use `PageScreenshotRequest` with an explicit attached page ID:
 

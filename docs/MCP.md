@@ -155,9 +155,6 @@ Use rel_capture to capture https://example.com and report the saved output URI.
 Unlike the first check, this loads a website and saves rendered HTML. Select an
 explicit Session ID from the intended Project before performing the capture.
 
-[Screenshots](RPC.md#screenshots) require the Private engine. With Native,
-use semantic observations for page inspection.
-
 After a page is attached or selected, verify visual output with:
 
 ```text
