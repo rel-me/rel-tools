@@ -500,6 +500,11 @@ explicit page IDs.
 
 ### Screenshots
 
+Screenshots and image-based observations require the Private engine, which
+supports Private, Chrome, and Custom identities. Native uses upstream CEF
+and returns an error for screenshot requests. Use semantic observations with
+Native.
+
 Capture the visible viewport of the current shorthand page with
 `POST /v1/screenshot`, or use `POST /v1/pages/{page_id}/screenshot` for an
 explicit attached page:

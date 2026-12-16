@@ -137,6 +137,9 @@ structured `data` fields. **Copy JSON** (or Command-C) copies selected records a
 newline-delimited JSON, one object per line, preserving multiline messages and
 metadata for diagnostic tools. Session log files already use this NDJSON format.
 
+[Screenshots](RPC.md#screenshots) require the Private engine. With Native,
+use semantic observations for page inspection.
+
 `rel observe` returns bounded rendered semantics and observation-scoped element
 refs. `--mode=hybrid` adds a synchronized viewport PNG resource; `visual`
 returns minimal semantics plus the image. `--page-id` targets an attached page,

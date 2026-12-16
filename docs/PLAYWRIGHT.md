@@ -164,6 +164,9 @@ resolve to one unique element because REL's native action matcher deliberately
 does not add Playwright pseudo-selectors or injected-script targeting; use a
 unique CSS selector instead.
 
+[Screenshots](RPC.md#screenshots) require the Private engine. With Native,
+use semantic observations for page inspection.
+
 Screenshots share REL's bounded image contract: at most 16,384 pixels on either
 axis and 16,000,000 pixels total after display scaling. An oversized
 `full_page=True` capture fails before Chromium rendering with
