@@ -834,6 +834,11 @@ the base brand list and client hints; Chrome branding uses the supported identit
 controls described above. High-entropy client hints can expose the engine's full
 version when requested by a site.
 
+Private, Chrome and Custom use CPU rendering for 2D canvas, including when
+graphics overrides are off. This keeps pixel reads and PNG exports consistent,
+but can slow down drawing-intensive pages. Native keeps Chromium’s default
+acceleration policy.
+
 Graphics protection applies the canvas policy and selected WebGL identity.
 Configured unmasked vendor and renderer strings preserve Chromium’s native GPU
 query before applying the selected identity; extension gating and context-loss

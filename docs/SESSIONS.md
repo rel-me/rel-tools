@@ -47,6 +47,13 @@ Deleting an active member preserves data still used by archived siblings.
 Browser fingerprint controls are scoped to that Session's state owner. Selecting
 the `graphics` override without `device_surfaces` preserves native device memory
 and storage-quota reporting in workers while applying the graphics policy.
+
+Private, Chrome and Custom use CPU rendering for 2D canvas so repeated reads and
+PNG exports use the same rounding for translucent pixels. This engine setting
+also applies when graphics overrides are off. Drawing-intensive pages may run
+more slowly. Native keeps Chromium’s default acceleration policy. This setting
+does not disable WebGL or GPU compositing.
+
 With graphics selected, `canvas_noise_mode: "native"` preserves native 2D canvas
 readbacks in windows and workers, including OffscreenCanvas. It does not disable
 the WebGL profile, WebGL readback policy, or WebGPU policy. Use
