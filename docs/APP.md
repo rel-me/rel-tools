@@ -844,9 +844,10 @@ edge coverage, and the visibility of selected decorative local fonts to each
 Session and top-level origin. Pages may use fallback fonts. Downloaded fonts
 remain available. The native canvas setting disables these linked protections.
 
-Curated graphics profiles withhold the WebGL debug extension that exposes
-the GPU vendor and model. They also limit other extensions and make WebGPU
-unavailable. On supported devices they vary the positions of
+The curated Apple adapter reports the generic `Apple Inc.` and `Apple GPU`
+labels through the WebGL debug renderer extension. Other curated adapters
+withhold the extension. All curated profiles limit WebGL extensions and make
+WebGPU unavailable. On supported devices they vary the positions of
 four antialiasing samples per pixel in the default WebGL drawing buffer.
 The sample count stays the same. A `graphics_profile` of `native`
 preserves native WebGL and WebGPU independently of canvas protection. All
