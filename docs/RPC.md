@@ -1419,9 +1419,9 @@ for later editing, but are not sent as browser overrides.
 | `timezone` | IANA timezone |
 | `hardware_concurrency` | CPU thread count shared by windows, frames, and all worker types |
 | `network` | Network information profile |
-| `device_surfaces` | Linked memory, touch, screen/pixel ratio, PDF plugin fallback, and storage quota controls |
+| `device_surfaces` | Linked memory, touch, screen/pixel ratio, PDF plugin fallback, storage quota and UA client hint controls |
 | `graphics` | Protected canvas links text geometry, eligible solid text and path edge coverage, and visibility of selected decorative local fonts. With `apple-m2`, `WEBGL_debug_renderer_info` reports `Apple Inc.` and `Apple GPU` where supported. Other curated adapters withhold this extension. Curated GPU profiles limit other extensions, vary sample positions for eligible four-sample default buffers and make WebGPU unavailable. Rendering choices are scoped to Session and top-level origin. `graphics_profile: "native"` preserves native WebGL and WebGPU. All profiles preserve actual pixel reads and exports. |
-| `audio` | Shared 48 kHz default for real-time audio in `deterministic` mode; explicit rates, offline rendering, signals, buffers, and analysers stay native |
+| `audio` | In `deterministic` mode real-time audio defaults to 48 kHz and offline rendering requires user activation. Explicit rates and audio samples stay native. |
 
 With `device_surfaces` enabled, `device_memory_gib` supplies both JavaScript
 device memory and the `Device-Memory` / `Sec-CH-Device-Memory` HTTP hints.
@@ -1450,8 +1450,9 @@ by app, CLI, SDK, MCP, and restored sessions when their Chromium contexts are
 prepared. Proxy routing, data, and the remaining privacy controls are unchanged.
 
 Browser identity overrides have been removed. Chromium generates the User-Agent
-with a reduced product version and supplies native platform and client hints for every session, including
-legacy full profiles. The retired `identity` selection is accepted only to read
+with a reduced product version and supplies the native platform. The
+`device_surfaces` control limits UA hints on pages, in workers and in HTTP
+requests to brands with major versions, mobile status and platform. The retired `identity` selection is accepted only to read
 old profiles and is removed during normalization. Stored browser identity fields
 remain required for the existing schema but do not override browser identity.
 
@@ -1479,7 +1480,7 @@ A compatible identity change recreates the Session's context, not the engine.
 REL's patched engine reduces its UA product version. Native leaves that setting
 to upstream CEF. Platform metadata stays host-native; Custom can choose supported
 Chrome branding/version values but cannot supply arbitrary identity internals.
-High-entropy hints can expose the engine version. Device and graphics surfaces
+With `device_surfaces` off, sites can request full versions through UA hints. Device and graphics surfaces
 remain linked groups; build-time removals and fixed integration are explicit
 exceptions, not per-Session switches.
 

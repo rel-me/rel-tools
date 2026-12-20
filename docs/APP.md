@@ -831,8 +831,9 @@ On the patched engine, Chromium generates the User-Agent with its product versio
 reduced to `MAJOR.0.0.0`, using the bundled engine's current major. Native retains
 upstream CEF's default User-Agent without REL's product override. The engine owns
 the base brand list and client hints; Chrome branding uses the supported identity
-controls described above. High-entropy client hints can expose the engine's full
-version when requested by a site.
+controls described above. With Device details enabled, sites see only the browser
+brands with major versions, platform and mobile flag in User-Agent client hints.
+With Device details off, sites can request the full version and CPU details.
 
 Private, Chrome and Custom use CPU rendering for 2D canvas, including when
 graphics overrides are off. This keeps pixel reads and PNG exports consistent,
@@ -861,9 +862,10 @@ configuration; these controls do not resize the page viewport.
 
 The patched engine's WebRTC default restricts non-proxied UDP connections. Audio
 protection's **Standardized (48 kHz)** setting uses 48 kHz for real-time contexts
-that omit a sample rate. Explicit rates, offline rendering, oscillator signals,
-buffers, silence, and analyser reads remain native. **Native audio** retains
-device-preferred default rates. Audio and CPU thread-count controls operate
+that omit a sample rate. It also requires interaction with the page before
+offline audio rendering. Sites that prepare audio on load may need to retry after
+a click or keypress. Explicit rates and audio samples stay unchanged. **Native
+audio** retains device-preferred rates and allows offline rendering on load. Audio and CPU thread-count controls operate
 independently of graphics and device surfaces.
 
 An identity profile cannot guarantee anonymity. Sites may still correlate visits

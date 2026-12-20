@@ -105,14 +105,18 @@ The `hardware_concurrency` override reports the same selected CPU thread count
 in windows, frames, dedicated workers, nested workers, shared workers, and service
 workers. It operates independently of graphics and device surfaces. Selected
 User-Agent client-hint metadata also follows the Session into worker identity
-and request preferences.
+and request preferences. With `device_surfaces` enabled, pages, workers and HTTP
+requests expose only brands with major versions, platform and mobile status in UA
+client hints, even if a site requests full versions or architecture.
 
 With `audio` selected, `audio_noise_mode: "deterministic"` standardizes omitted
 real-time AudioContext sample rates to 48 kHz. The UI calls this **Standardized
-(48 kHz)**; the stored mode name is retained for compatibility. Explicit rates
-and their validation, offline rendering, oscillator signals, buffers, silence,
-and analyser reads stay native. This is a shared rate cohort, not per-seed PCM
-variation. `audio_noise_mode: "native"` retains device-preferred default rates.
+(48 kHz)**. Until the frame has user activation, `OfflineAudioContext.startRendering()`
+rejects with `NotAllowedError`. The site can retry the same graph after interaction.
+Explicit rates, oscillator signals, buffers, silence and analyser reads stay native.
+After interaction a site can still measure the native signal.
+`audio_noise_mode: "native"` keeps device-preferred default rates and permits
+offline rendering without interaction.
 Audio operates independently of graphics and device surfaces.
 
 These settings do not guarantee that a fingerprinting service assigns a new
