@@ -1420,7 +1420,7 @@ for later editing, but are not sent as browser overrides.
 | `hardware_concurrency` | CPU thread count shared by windows, frames, and all worker types |
 | `network` | Network information profile |
 | `device_surfaces` | Linked memory, touch, screen/pixel ratio, PDF plugin fallback, and storage quota controls |
-| `graphics` | Protected canvas links text geometry, eligible solid text and path edge coverage, and visibility of selected decorative local fonts. Curated GPU profiles apply WebGL identity, extensions and sample positions for eligible four-sample default buffers and make WebGPU unavailable. Rendering choices are scoped to Session and top-level origin. `graphics_profile: "native"` preserves native WebGL and WebGPU. All profiles preserve actual pixel reads and exports. |
+| `graphics` | Protected canvas links text geometry, eligible solid text and path edge coverage, and visibility of selected decorative local fonts. Curated GPU profiles withhold `WEBGL_debug_renderer_info`, limit other extensions, vary sample positions for eligible four-sample default buffers and make WebGPU unavailable. Rendering choices are scoped to Session and top-level origin. `graphics_profile: "native"` preserves native WebGL and WebGPU. All profiles preserve actual pixel reads and exports. |
 | `audio` | Shared 48 kHz default for real-time audio in `deterministic` mode; explicit rates, offline rendering, signals, buffers, and analysers stay native |
 
 With `device_surfaces` enabled, `device_memory_gib` supplies both JavaScript

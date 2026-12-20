@@ -78,8 +78,12 @@ pixel of the default WebGL drawing buffer. The pattern is stable for a Session
 and top-level origin. It can change the appearance of edges. Sample counts,
 application-created framebuffers and contexts with antialiasing disabled stay
 unchanged. Some Sessions can share a pattern or render identical images.
-Configured unmasked vendor and renderer strings retain the native GPU query,
-extension gating and context-loss behavior.
+Private, Chrome and Custom with curated graphics profiles withhold the optional
+`WEBGL_debug_renderer_info` extension in WebGL 1 and 2, including workers.
+Pages can still read the standard WebGL vendor and renderer strings. Sites
+that use the GPU model to select graphics settings may use their defaults.
+Choose native graphics in Custom if a site needs the extension. This can
+reveal your actual GPU model.
 
 REL preserves clear pixels and caller-supplied ImageData. Canvas and WebGL
 pixel reads and PNG exports reflect actual rendered values.
