@@ -1421,7 +1421,7 @@ for later editing, but are not sent as browser overrides.
 | `network` | Network information profile |
 | `device_surfaces` | Linked memory, touch, screen/pixel ratio, PDF plugin fallback, storage quota and UA client hint controls |
 | `graphics` | Protected canvas links text geometry, eligible solid text and path edge coverage, and visibility of selected decorative local fonts. With `apple-m2`, `WEBGL_debug_renderer_info` reports `Apple Inc.` and `Apple GPU` where supported. Other curated adapters withhold this extension. Curated GPU profiles limit other extensions, vary sample positions for eligible four-sample default buffers and make WebGPU unavailable. Rendering choices are scoped to Session and top-level origin. `graphics_profile: "native"` preserves native WebGL and WebGPU. All profiles preserve actual pixel reads and exports. |
-| `audio` | In `deterministic` mode real-time audio defaults to 48 kHz and offline rendering requires user activation. Explicit rates and audio samples stay native. |
+| `audio` | In `deterministic` mode real-time audio defaults to 48 kHz and offline rendering in cross-origin frames requires user activation. Explicit rates and audio samples stay native. |
 
 With `device_surfaces` enabled, `device_memory_gib` supplies both JavaScript
 device memory and the `Device-Memory` / `Sec-CH-Device-Memory` HTTP hints.

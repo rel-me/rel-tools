@@ -862,10 +862,12 @@ configuration; these controls do not resize the page viewport.
 
 The patched engine's WebRTC default restricts non-proxied UDP connections. Audio
 protection's **Standardized (48 kHz)** setting uses 48 kHz for real-time contexts
-that omit a sample rate. It also requires interaction with the page before
-offline audio rendering. Sites that prepare audio on load may need to retry after
-a click or keypress. Explicit rates and audio samples stay unchanged. **Native
-audio** retains device-preferred rates and allows offline rendering on load. Audio and CPU thread-count controls operate
+that omit a sample rate. An embedded frame whose origin differs from the main
+page must receive user activation before rendering offline audio. An embedded
+player may need to retry after a click or keypress. The main page can prepare
+audio on load. Explicit rates and audio samples stay unchanged. **Native audio**
+keeps device-preferred rates and permits unattended rendering in embedded
+frames. Audio and CPU thread-count controls operate
 independently of graphics and device surfaces.
 
 An identity profile cannot guarantee anonymity. Sites may still correlate visits

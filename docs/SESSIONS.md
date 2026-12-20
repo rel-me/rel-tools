@@ -111,8 +111,10 @@ client hints, even if a site requests full versions or architecture.
 
 With `audio` selected, `audio_noise_mode: "deterministic"` standardizes omitted
 real-time AudioContext sample rates to 48 kHz. The UI calls this **Standardized
-(48 kHz)**. Until the frame has user activation, `OfflineAudioContext.startRendering()`
-rejects with `NotAllowedError`. The site can retry the same graph after interaction.
+(48 kHz)**. In frames cross-origin to the top page,
+`OfflineAudioContext.startRendering()` rejects with `NotAllowedError` until the
+frame has user activation. The frame can retry the same graph after interaction.
+Top-level and same-origin documents can render offline audio immediately.
 Explicit rates, oscillator signals, buffers, silence and analyser reads stay native.
 After interaction a site can still measure the native signal.
 `audio_noise_mode: "native"` keeps device-preferred default rates and permits
