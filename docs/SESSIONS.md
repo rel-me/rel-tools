@@ -54,26 +54,34 @@ also applies when graphics overrides are off. Drawing-intensive pages may run
 more slowly. Native keeps Chromium’s default acceleration policy. This setting
 does not disable WebGL or GPU compositing.
 
-With graphics selected, `canvas_noise_mode: "native"` preserves native 2D canvas
-readbacks in windows and workers, including OffscreenCanvas. It does not disable
-the WebGL profile, WebGL readback policy, or WebGPU policy. Use
-`canvas_noise_mode: "deterministic"` to enable a bounded horizontal scale for
-2D canvas text, stable within the Session and shared by windows and workers.
-Text drawing and horizontal measurements use the same tiny scale (at most
-three parts per million). Eligible solid, unfiltered text, including translucent
-fills, also varies
-antialias coverage during painting through a glyph layer, bounded to one
-eight-bit alpha step. Fully covered glyphs preserve the requested paint opacity,
-and transparent pixels remain exact. Gradients, strokes, effects, printing, wide-gamut
-float16 and out-of-gamut paint coverage retain native behavior. The extra glyph
-layer can add rendering cost. Clear pixels,
-caller-supplied ImageData, and PNG readbacks retain their actual rendered values;
-REL does not add noise while reading pixels. WebGL reads and exports also
-preserve actual framebuffer values, including clear colors and rectangle/packing
-variants. Curated WebGL profiles standardize identity and capabilities; they no
-longer add per-seed pixel noise. Configured unmasked vendor and renderer strings
-retain the underlying native GPU query, with the existing extension and
-context-loss behavior.
+With graphics selected, `canvas_noise_mode: "deterministic"` links three
+protections. Private and Chrome enable them by default.
+
+- Text drawing and horizontal measurements use the same scale, within three
+  parts per million of the original width.
+- Eligible solid text and path fills vary antialias coverage during painting by
+  at most one eight-bit alpha step. Fully covered areas preserve the requested
+  opacity. Gradient, stroke, effect, printing and wide-gamut coverage stay native.
+  The extra layers can add rendering cost.
+- A subset of decorative local font families is hidden from CSS and canvas
+  lookup. Pages requesting them may render in a fallback font. Generic families
+  and downloaded web fonts remain available.
+
+These choices are stable for a Session and top-level origin. Dedicated workers
+share the document’s choices. Workers without a top frame use their own origin.
+Use `canvas_noise_mode: "native"` to disable all three protections while
+keeping the selected WebGL and WebGPU policy.
+
+Curated WebGL profiles standardize identity and capabilities. Where supported,
+REL may request two samples instead of four for the default antialiased drawing
+buffer. This can change edge smoothness. The choice also depends on Session and
+top-level origin. Explicitly disabling antialiasing still works. Configured
+unmasked vendor and renderer strings retain the native GPU query, extension
+gating and context-loss behavior.
+
+REL preserves clear pixels and caller-supplied ImageData. Canvas and WebGL
+pixel reads and PNG exports reflect actual rendered values.
+
 Configured screen dimensions describe the display, while outer window dimensions
 retain Chromium's actual host-window geometry. Neither control resizes the page
 viewport.
@@ -81,7 +89,7 @@ To apply canvas noise while keeping WebGL and WebGPU native, select `graphics`,
 set `graphics_profile: "native"`, and use `canvas_noise_mode: "deterministic"`.
 The native graphics profile leaves WebGL identity, extensions, and readbacks
 unchanged, including PNG exports from WebGL-rendered canvases, and preserves
-native WebGPU adapter exposure. Canvas noise in this mode applies to 2D contexts. It is valid on every
+native WebGPU adapter exposure. This configuration is valid on every
 supported platform. `canvas_noise_mode: "native"` with this profile leaves both
 canvas and WebGL native.
 

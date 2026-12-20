@@ -839,19 +839,17 @@ graphics overrides are off. This keeps pixel reads and PNG exports consistent,
 but can slow down drawing-intensive pages. Native keeps Chromium’s default
 acceleration policy.
 
-Graphics protection applies the canvas policy and selected WebGL identity.
-Configured unmasked vendor and renderer strings preserve Chromium’s native GPU
-query before applying the selected identity; extension gating and context-loss
-behavior remain native.
-WebGL pixel reads and exports preserve actual rendered values in every identity;
-curated profiles do not add per-seed WebGL pixel noise. Curated graphics profiles
-make WebGPU unavailable. A `graphics_profile` of
-`native` preserves native WebGL and WebGPU while allowing independent,
-Session-stable canvas text geometry and antialias coverage for eligible solid
-text, including translucent fills. Fully covered glyphs preserve the requested
-opacity, and transparent pixels remain exact; gradient, stroke, effect and
-wide-gamut coverage stays native. Pixel reads expose
-actual rendered values.
+Graphics protection scopes canvas text geometry, eligible solid text and path
+edge coverage, and the visibility of selected decorative local fonts to each
+Session and top-level origin. Pages may use fallback fonts. Downloaded fonts
+remain available. The native canvas setting disables these linked protections.
+
+Curated graphics profiles apply the selected WebGL identity, limit extensions
+and make WebGPU unavailable. They may request two samples instead of four for
+antialiased WebGL edges on supported devices. A `graphics_profile` of `native`
+preserves native WebGL and WebGPU independently of canvas protection. All
+profiles preserve actual pixel reads and exports. See
+[Session graphics settings](SESSIONS.md) for the rendering tradeoffs.
 Native input and unlisted surfaces retain their native behavior.
 
 Configured screen dimensions describe the display. Outer window dimensions
@@ -865,10 +863,10 @@ buffers, silence, and analyser reads remain native. **Native audio** retains
 device-preferred default rates. Audio and CPU thread-count controls operate
 independently of graphics and device surfaces.
 
-An identity profile is a compatibility tool, not an anonymity guarantee. Its
-seed is stable across sites in that Session, so sites may still correlate
-visits. Network identity is also separate: use a Session proxy when traffic
-must leave through another route. Proxied Sessions prevent WebRTC from using a
+An identity profile cannot guarantee anonymity. Sites may still correlate visits
+through stable characteristics such as screen dimensions or the selected GPU
+identity. Network identity is separate. Use a Session proxy when traffic must
+leave through another route. Proxied Sessions prevent WebRTC from using a
 non-proxied UDP route, but REL does not turn a direct Session into a VPN.
 
 ## Integration reports
