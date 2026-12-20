@@ -845,8 +845,9 @@ Session and top-level origin. Pages may use fallback fonts. Downloaded fonts
 remain available. The native canvas setting disables these linked protections.
 
 Curated graphics profiles apply the selected WebGL identity, limit extensions
-and make WebGPU unavailable. They may request two samples instead of four for
-antialiased WebGL edges on supported devices. A `graphics_profile` of `native`
+and make WebGPU unavailable. On supported devices they vary the positions of
+four antialiasing samples per pixel in the default WebGL drawing buffer.
+The sample count stays the same. A `graphics_profile` of `native`
 preserves native WebGL and WebGPU independently of canvas protection. All
 profiles preserve actual pixel reads and exports. See
 [Session graphics settings](SESSIONS.md) for the rendering tradeoffs.

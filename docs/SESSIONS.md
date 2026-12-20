@@ -72,12 +72,14 @@ share the document’s choices. Workers without a top frame use their own origin
 Use `canvas_noise_mode: "native"` to disable all three protections while
 keeping the selected WebGL and WebGPU policy.
 
-Curated WebGL profiles standardize identity and capabilities. Where supported,
-REL may request two samples instead of four for the default antialiased drawing
-buffer. This can change edge smoothness. The choice also depends on Session and
-top-level origin. Explicitly disabling antialiasing still works. Configured
-unmasked vendor and renderer strings retain the native GPU query, extension
-gating and context-loss behavior.
+Curated WebGL profiles standardize identity and capabilities. On supported
+Metal devices, REL varies where four antialiasing samples fall within each
+pixel of the default WebGL drawing buffer. The pattern is stable for a Session
+and top-level origin. It can change the appearance of edges. Sample counts,
+application-created framebuffers and contexts with antialiasing disabled stay
+unchanged. Some Sessions can share a pattern or render identical images.
+Configured unmasked vendor and renderer strings retain the native GPU query,
+extension gating and context-loss behavior.
 
 REL preserves clear pixels and caller-supplied ImageData. Canvas and WebGL
 pixel reads and PNG exports reflect actual rendered values.
