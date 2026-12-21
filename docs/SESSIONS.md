@@ -48,19 +48,23 @@ Browser fingerprint controls are scoped to that Session's state owner. Selecting
 the `graphics` override without `device_surfaces` preserves native device memory
 and storage-quota reporting in workers while applying the graphics policy.
 
-The **Blending In** and **Private** [browser modes](APP.md#browser-identity)
+The **Blending In**, **Balanced** and **Private** [browser modes](APP.md#browser-identity)
 share the patched engine. Blending In uses Chromium’s ordinary values for
-device details, graphics and audio. Private enables the full set of controls.
-Both keep independent Sessions separate. Changing modes preserves existing
+device details, graphics and audio. Balanced is the default for new configurations.
+It protects device details and uses session-wide canvas text metrics and glyph
+coverage. Fonts, path fills and WebGL sample positions keep their usual behavior.
+The debug renderer extension can report the curated adapter model. Private adds
+site-specific rendering and limits more browser information.
+All three keep independent Sessions separate. Changing modes preserves existing
 cookies and site data.
 
-Blending In, Private, Chrome and Custom use CPU rendering for 2D canvas so repeated reads and
+Blending In, Balanced, Private, Chrome and Custom use CPU rendering for 2D canvas so repeated reads and
 PNG exports use the same rounding for translucent pixels. This engine setting
 also applies when graphics overrides are off. Drawing-intensive pages may run
 more slowly. Native keeps Chromium’s default acceleration policy. This setting
 does not disable WebGL or GPU compositing.
 
-With graphics selected, `canvas_noise_mode: "deterministic"` links three
+With Private protection and graphics selected, `canvas_noise_mode: "deterministic"` links three
 protections. Private and Chrome enable them by default.
 
 - Text drawing and horizontal measurements use the same scale, within three
@@ -79,13 +83,13 @@ Use `canvas_noise_mode: "native"` to disable all three protections while
 keeping the selected WebGL and WebGPU policy.
 
 Curated WebGL profiles standardize identity and capabilities. On supported
-Metal devices, REL varies where four antialiasing samples fall within each
+Metal devices, Private protection varies where four antialiasing samples fall within each
 pixel of the default WebGL drawing buffer. The pattern is stable for a Session
 and top-level origin. It can change the appearance of edges. Sample counts,
 application-created framebuffers and contexts with antialiasing disabled stay
 unchanged. Some Sessions can share a pattern or render identical images.
 
-Private, Chrome and Custom with the curated Apple adapter report `Apple Inc.`
+Private, Chrome and Custom using Private protection with the curated Apple adapter report `Apple Inc.`
 and `Apple GPU` through the optional `WEBGL_debug_renderer_info` extension.
 The `apple-m2` profile name stays in your configuration. Sites see the GPU
 family when the extension is supported. Other curated adapters withhold
@@ -111,13 +115,14 @@ The `hardware_concurrency` override reports the same selected CPU thread count
 in windows, frames, dedicated workers, nested workers, shared workers, and service
 workers. It operates independently of graphics and device surfaces. Selected
 User-Agent client-hint metadata also follows the Session into worker identity
-and request preferences. With `device_surfaces` enabled, pages, workers and HTTP
+and request preferences. With Private protection and `device_surfaces` enabled, pages, workers and HTTP
 requests expose only brands with major versions, platform and mobile status in UA
 client hints, even if a site requests full versions or architecture.
 
 With `audio` selected, `audio_noise_mode: "deterministic"` standardizes omitted
 real-time AudioContext sample rates to 48 kHz. The UI calls this **Standardized
-(48 kHz)**. In frames cross-origin to the top page,
+(48 kHz)**. Balanced allows embedded offline audio on load.
+With Private protection, in frames cross-origin to the top page,
 `OfflineAudioContext.startRendering()` rejects with `NotAllowedError` until the
 frame has user activation. The frame can retry the same graph after interaction.
 Top-level and same-origin documents can render offline audio immediately.

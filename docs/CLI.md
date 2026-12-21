@@ -67,7 +67,7 @@ rel proxy delete ALIAS
 rel proxy export ALIAS [--output PATH]
 rel proxy import FILE [--alias ALIAS]
 rel profile list
-rel profile create --name NAME [--proxy ALIAS] [--viewport PRESET] [--browser-identity private|native]
+rel profile create --name NAME [--proxy ALIAS] [--viewport PRESET] [--browser-identity blending-in|balanced|private|native]
 rel profile export NAME [--output PATH]
 rel profile import FILE [--name NAME]
 rel session list
@@ -471,7 +471,7 @@ session assigned to `oxylabs`, then capturing with it. Its canonical ID is
 returned as `data.session_id` in the NDJSON capture events. Omitting `--proxy`
 uses the selected profile, or the configured default when `--profile` is
 omitted. Without a saved default, Custom uses direct networking, AdBlock on,
-all images allowed, and Private.
+all images allowed, and Balanced.
 For an existing session, omission preserves its current assignment; an explicit
 proxy updates the assignment.
 
@@ -627,9 +627,9 @@ saved proxy; omission uses direct networking. `--viewport` accepts `fitWindow`,
 `mobile` (320w). Omission inherits the app default. These are width presets,
 not device screen identity settings.
 
-`--browser-identity private` uses the app's Private template (also the default).
-`native` uses Chromium's unmodified browser identity. The CLI leaves Private
-identity generation to the app and never embeds an engine-specific fingerprint.
+`--browser-identity` accepts `blending-in`, `balanced` (the default), `private`
+or `native`. The app supplies the [identity presets](APP.md#browser-identity).
+Native requires a separate upstream engine build and restart.
 New profiles enable AdBlock. Creating a profile does not modify existing
 Tab Groups. The command returns the ordinary RPC envelope with `data.profile`,
 including its saved `viewport_preset`.

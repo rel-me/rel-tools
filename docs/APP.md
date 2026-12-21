@@ -577,7 +577,7 @@ if it is missing. An existing **REL** profile becomes Default with the same ID a
 settings. Edit Default's configuration in the profiles list; its name is fixed
 and it cannot be deleted. Default does not use the custom-profile allowance.
 Profiles can use a configured proxy and imported cookies or passwords. The Profiles
-list includes a **Browser Identity** column showing Blending In, Private, Chrome, Custom,
+list includes a **Browser Identity** column showing Blending In, Balanced, Private, Chrome, Custom,
 or Native.
 
 In the Profile editor, **Starting URL** optionally names the HTTP or HTTPS page
@@ -700,7 +700,7 @@ requiring a saved Profile.
 
 ## Browser identity
 
-Choose one of two modes in **Browser Identity** when creating a Session,
+Choose one of three modes in **Browser Identity** when creating a Session,
 editing a Profile or changing an existing Session in the bottom panel.
 
 - **Blending In** uses Chromium’s usual device, graphics, audio, locale and
@@ -708,11 +708,15 @@ editing a Profile or changing an existing Session in the bottom panel.
   and may recognize this Mac across visits. REL keeps independent Sessions’
   cookies and site data separate. It still uses the patched engine, including
   CPU rendering for 2D canvas.
-- **Private** is the default on the patched engine. It enables all seven
-  privacy controls, limits detailed browser hints and varies some drawing
-  results across sites and Sessions. Sites may notice these protections.
+- **Balanced** is the default for new Profiles and Sessions without a saved
+  selection. It protects device details and uses consistent canvas text
+  within each Session. Sites can still request detailed browser hints, use
+  installed fonts and start embedded audio without a click.
+- **Private** adds site-specific rendering and limits local font access,
+  detailed browser hints and offline audio in embedded frames. Sites may
+  notice these restrictions. Some players may need a click to start.
 
-Neither mode guarantees anonymity. Changing modes keeps existing Session data,
+No mode guarantees anonymity. Changing modes keeps existing Session data,
 proxy and content settings. Explicitly grouped Sessions share the change.
 
 Under **Advanced**, **Chrome** adds Chrome branding to Private’s protections.
@@ -726,7 +730,8 @@ Starting from Native leaves the privacy controls off; starting from Chrome keeps
 Private's controls and Chrome branding. Existing explicit privacy-off Chrome
 configurations remain Custom; selecting Chrome restores the full privacy preset.
 
-Custom offers language/locale, timezone, CPU-thread, network, device, graphics and
+In Custom, **Protection** selects the Balanced or Private behavior for enabled
+controls. Custom offers language/locale, timezone, CPU-thread, network, device, graphics and
 audio controls. You can edit the accepted memory, screen width/height/available
 height, scale, storage quota and coherent graphics adapter values rather than
 using only a preset. Blank values inherit the device preset. Switching device
@@ -745,14 +750,14 @@ choose an explicit accepted Chrome version or follow the bundled engine version.
 
 CEF loads once per app process. Native and Private-derived identities therefore
 require separate engine builds and an app restart in this implementation.
-Blending In, Private, Chrome and Custom run on the Private engine. Native requires the
+Blending In, Balanced, Private, Chrome and Custom run on the Private engine. Native requires the
 separate Native build. REL rejects incompatible combinations before browser
 creation. Disabling all Custom controls leaves the Private engine in place.
 
 Upstream Native preserves the current page, cookies and browser storage, but does
 not restore the saved Back/Forward stack across app restarts. That restoration
 requires REL’s navigation-history source patch. A startup blank entry is not the
-previous saved page. Blending In, Private, Chrome and Custom retain the patched restoration.
+previous saved page. Blending In, Balanced, Private, Chrome and Custom retain the patched restoration.
 
 For development, select the engine through the supported app build entry point:
 
@@ -843,24 +848,28 @@ On the patched engine, Chromium generates the User-Agent with its product versio
 reduced to `MAJOR.0.0.0`, using the bundled engine's current major. Native retains
 upstream CEF's default User-Agent without REL's product override. The engine owns
 the base brand list and client hints; Chrome branding uses the supported identity
-controls described above. With Device details enabled, sites see only the browser
+controls described above. With Private protection and Device details enabled, sites see only the browser
 brands with major versions, platform and mobile flag in User-Agent client hints.
-With Device details off, sites can request the full version and CPU details.
+With Balanced protection or Device details off, sites can request the full version and CPU details.
 
-Blending In, Private, Chrome and Custom use CPU rendering for 2D canvas, including when
+Blending In, Balanced, Private, Chrome and Custom use CPU rendering for 2D canvas, including when
 graphics overrides are off. This keeps pixel reads and PNG exports consistent,
 but can slow down drawing-intensive pages. Native keeps Chromium’s default
 acceleration policy.
 
-Graphics protection scopes canvas text geometry, eligible solid text and path
+Balanced uses a session-wide canvas text scale and glyph coverage. It keeps
+ordinary path fills, installed font availability and WebGL sample positions.
+The WebGL debug extension reports the selected adapter model when available.
+
+Private graphics protection scopes canvas text geometry, eligible solid text and path
 edge coverage, and the visibility of selected decorative local fonts to each
 Session and top-level origin. Pages may use fallback fonts. Downloaded fonts
 remain available. The native canvas setting disables these linked protections.
 
-The curated Apple adapter reports the generic `Apple Inc.` and `Apple GPU`
+Under Private protection, the curated Apple adapter reports the generic `Apple Inc.` and `Apple GPU`
 labels through the WebGL debug renderer extension. Other curated adapters
 withhold the extension. All curated profiles limit WebGL extensions and make
-WebGPU unavailable. On supported devices they vary the positions of
+WebGPU unavailable. On supported devices Private varies the positions of
 four antialiasing samples per pixel in the default WebGL drawing buffer.
 The sample count stays the same. A `graphics_profile` of `native`
 preserves native WebGL and WebGPU independently of canvas protection. All
@@ -874,7 +883,7 @@ configuration; these controls do not resize the page viewport.
 
 The patched engine's WebRTC default restricts non-proxied UDP connections. Audio
 protection's **Standardized (48 kHz)** setting uses 48 kHz for real-time contexts
-that omit a sample rate. An embedded frame whose origin differs from the main
+that omit a sample rate. With Private protection, an embedded frame whose origin differs from the main
 page must receive user activation before rendering offline audio. An embedded
 player may need to retry after a click or keypress. The main page can prepare
 audio on load. Explicit rates and audio samples stay unchanged. **Native audio**

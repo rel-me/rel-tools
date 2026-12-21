@@ -1237,8 +1237,10 @@ A profile resource is:
   archive columns remain for schema compatibility.
 - `POST /v1/profiles` requires a case-insensitively unique `name`; it accepts
   the proxy, filtering, browser-data inclusion, and `fingerprint_profile`
-  fields above and returns `data.profile`. Omitting `fingerprint_profile` uses
-  the Private template. Set it to `null` for native Chromium identity.
+  fields above and returns `data.profile`. Set `browser_identity` to
+  `blending_in`, `balanced` or `private` to use an app preset. Choose either
+  `browser_identity` or `fingerprint_profile`. Omitting both uses Balanced.
+  Set `fingerprint_profile` to `null` for native Chromium identity.
 - `viewport_preset` is optional: `null` (App Default), `fitWindow`, `desktop`
   (1440w), `wideLaptop` (1280w), `laptop` (1024w), `tablet` (768w), or `mobile`
   (320w). `POST /v1/profiles` stores the default for new sessions. On
@@ -1402,10 +1404,18 @@ app-owned template without changing sessions already created from it.
 The fingerprint object is an identity template. Every session creation path
 copies the selected profile through the agent. It preserves the template settings and generates a fresh
 seed before the session's Chromium context is used. New profiles and Custom
-sessions use Private when `fingerprint_profile` is omitted; explicit null
+sessions use Balanced when `fingerprint_profile` is omitted; explicit null
 keeps native values. `POST /v1/sessions` also accepts `fingerprint_profile` as a
 direct override of the selected configuration.
 
+
+Within a fingerprint object, `balanced_protection: true` selects Balanced
+behavior for enabled controls. Omission or `false` retains Private behavior
+for compatibility with saved objects. Non-boolean values are rejected.
+Balanced allows detailed UA hints, uses Session-wide canvas text scale and
+glyph coverage, leaves local fonts and path fills unchanged, reports the
+curated WebGL adapter model, keeps ordinary WebGL sample positions and permits
+embedded offline audio on load. Disabled controls stay disabled.
 
 Fingerprint profiles also accept an optional `overrides` array. Omit the field
 to enable all supported overrides, or provide an explicit list to leave
@@ -1413,7 +1423,7 @@ all unlisted controls native. An empty array applies no overrides. All existing
 profile value fields remain required and validated; inactive values are stored
 for later editing, but are not sent as browser overrides.
 
-| Override | Applied behavior |
+| Override | Applied behavior with Private protection |
 | --- | --- |
 | `locale` | Language preferences and locale, applied only when resolved values differ from native |
 | `timezone` | IANA timezone |
@@ -1450,7 +1460,7 @@ by app, CLI, SDK, MCP, and restored sessions when their Chromium contexts are
 prepared. Proxy routing, data, and the remaining privacy controls are unchanged.
 
 Browser identity overrides have been removed. Chromium generates the User-Agent
-with a reduced product version and supplies the native platform. The
+with a reduced product version and supplies the native platform. Under Private protection the
 `device_surfaces` control limits UA hints on pages, in workers and in HTTP
 requests to brands with major versions, mobile status and platform. The retired `identity` selection is accepted only to read
 old profiles and is removed during normalization. Stored browser identity fields
@@ -1462,7 +1472,7 @@ non-array values are rejected. Saving the profile preserves this list through
 export/import. Missing lists in older profiles enable the remaining supported overrides.
 
 On the Private engine, new profile drafts and Custom session defaults use
-**Private**, enabling all seven supported controls. **Chrome** inherits those
+**Balanced**. Both Balanced and Private enable all seven controls. **Chrome** inherits Private's
 protections and adds Chrome branding. Choose **Custom** to edit supported values
 and toggles; the editor also exposes accepted device, seed and Chrome-version
 values. Profile forms open a separate editor; **Use Identity** applies the draft.
@@ -1472,7 +1482,7 @@ selection commands.
 **Blending In** uses a non-null macOS fingerprint profile with `overrides: []`,
 `locale_mode: "automatic"`, `graphics_profile: "native"`, `canvas_noise_mode: "native"`
 and `audio_noise_mode: "native"`. It omits Chrome branding. These fields select
-the mode in the app. There is no separate RPC mode field.
+the mode in the app. Profile creation also accepts the preset name described above.
 
 Custom saves an explicit `overrides` list. A profile matching the Blending In
 settings reopens as Blending In. Private and Chrome use the omitted-list full
