@@ -716,17 +716,14 @@ editing a Profile or changing an existing Session in the bottom panel.
 Sites can still recognize a Session or flag changes in any mode. Switching
 between Balanced and Private preserves cookies, proxy and content settings.
 Explicitly grouped Sessions share the change. The Chromium baseline uses
-separate storage. Previously saved Blending In settings reopen as Custom
-on the patched engine with the same controls.
+separate storage.
 
 Under **Advanced**, **Chrome** uses Balanced protection with Google Chrome branding.
 **Custom** lets you modify a copy of an identity. Choose **Custom** or
 **New Browser Identity…**, change supported controls, then choose **Use Identity**.
 Cancel preserves the previous identity. **Edit** reopens Custom settings.
 Starting from Chromium (Baseline) leaves the privacy controls off; starting from Chrome keeps
-Balanced controls and Chrome branding. Older Chrome configurations with Private
-protection or disabled controls reopen as Custom and keep their saved behavior.
-Select Chrome again to apply Balanced with Chrome branding.
+Balanced controls and Chrome branding.
 
 In Custom, **Protection** selects the Balanced or Private behavior for enabled
 controls. Custom offers language/locale, timezone, CPU-thread, network, device, graphics and

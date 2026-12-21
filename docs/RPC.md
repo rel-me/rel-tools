@@ -1481,12 +1481,10 @@ selection commands.
 
 **Chromium (Baseline)** uses `browser_identity: "chromium"` on creation.
 It resolves to `fingerprint_profile: null` and requires the Native engine.
-Custom saves an explicit `overrides` list. Existing Blending In configurations
-with an empty list remain Custom on the patched engine.
+Custom saves an explicit `overrides` list.
 Balanced, Chrome and Private omit the list and enable all controls.
 Chrome uses `balanced_protection: true` and engine-linked Chrome branding.
-Previously saved Chrome profiles with Private protection keep that policy as
-Custom. Selecting a preset resets custom values while retaining the Session seed.
+Selecting a preset resets custom values while retaining the Session seed.
 Native saves a null fingerprint and requires the verified Native CEF engine.
 It does not merely disable controls on the patched engine. Engine selection is a
 build/restart choice; incompatible identity/engine combinations fail explicitly.

@@ -629,8 +629,7 @@ not device screen identity settings.
 
 `--browser-identity` accepts `chromium` (baseline), `balanced` (the default)
 or `private`. The app supplies the [identity presets](APP.md#browser-identity).
-Chromium requires the Native engine build and a restart. The existing
-`native` spelling still requests the same baseline with a null fingerprint.
+Chromium requires the Native engine build and a restart.
 New profiles enable AdBlock. Creating a profile does not modify existing
 Tab Groups. The command returns the ordinary RPC envelope with `data.profile`,
 including its saved `viewport_preset`.

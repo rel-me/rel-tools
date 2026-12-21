@@ -1395,10 +1395,9 @@ fn parse_profile_create(mut args: Arguments) -> Result<CliCommand, CliError> {
             "--browser-identity" => {
                 let value = args.option_value(&option, inline)?;
                 let preset = match value.as_str() {
-                    "chromium" => Some(client::BrowserIdentity::Chromium),
-                    "balanced" => Some(client::BrowserIdentity::Balanced),
-                    "private" => Some(client::BrowserIdentity::Private),
-                    "native" => None,
+                    "chromium" => client::BrowserIdentity::Chromium,
+                    "balanced" => client::BrowserIdentity::Balanced,
+                    "private" => client::BrowserIdentity::Private,
                     _ => {
                         return Err(CliError::Message(
                             "--browser-identity must be chromium, balanced or private".to_string(),
@@ -1415,12 +1414,8 @@ fn parse_profile_create(mut args: Arguments) -> Result<CliCommand, CliError> {
         .filter(|value| !value.trim().is_empty())
         .ok_or_else(|| CliError::Message("profile create requires --name NAME".to_string()))?;
     // The app owns the preset values, including the default for an omitted selection.
-    let fingerprint_profile = match browser_identity {
-        Some(None) => Change::Clear,
-        _ => Change::Unchanged,
-    };
     Ok(CliCommand::ProfileCreate(ProfileCreateRequest {
-        browser_identity: browser_identity.flatten(),
+        browser_identity,
         http_rules: None,
         name,
         proxy_alias,
@@ -1430,7 +1425,7 @@ fn parse_profile_create(mut args: Arguments) -> Result<CliCommand, CliError> {
         image_size_limit_kb: None,
         includes_cookies: None,
         includes_passwords: None,
-        fingerprint_profile,
+        fingerprint_profile: Change::Unchanged,
     }))
 }
 
@@ -2299,22 +2294,13 @@ mod tests {
             serde_json::to_value(defaults).unwrap(),
             serde_json::json!({"name":"Example", "adblock_enabled":true})
         );
-        let CliCommand::ProfileCreate(request) = parse(&[
-            "profile",
-            "create",
-            "--name=Native",
-            "--browser-identity=native",
-        ])
-        .unwrap() else {
-            panic!("expected profile create")
-        };
-        assert_eq!(
-            serde_json::to_value(request).unwrap(),
-            serde_json::json!({
-                "name":"Native", "fingerprint_profile":null, "adblock_enabled":true
-            })
-        );
         for invalid in [
+            vec![
+                "profile",
+                "create",
+                "--name=Test",
+                "--browser-identity=native",
+            ],
             vec!["profile", "create"],
             vec!["profile", "create", "--name", " "],
             vec!["profile", "create", "--name", "R", "--viewport", "unknown"],
