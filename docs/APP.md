@@ -215,7 +215,7 @@ client hints, and fingerprint details. Select a built-in or saved named identity
 identity that any Session can select. Each Session copies the configuration and
 keeps independent browser data and its own seed. Saved identities are also listed
 in **Settings → Browser Identities**; deleting a template leaves existing Session
-configurations intact. Identity changes must match the currently loaded engine; an incompatible Native or Private-derived choice reports the build/restart requirement without changing the Session. See [Engine builds and restart requirements](#engine-builds-and-restart-requirements).
+configurations intact. Identity changes must match the currently loaded engine; an incompatible baseline or patched choice reports the build/restart requirement without changing the Session. See [Engine builds and restart requirements](#engine-builds-and-restart-requirements).
 
 An undo arrow beside a changed value resets that setting to the current source
 Profile default. It asks for confirmation before applying the reset and explains
@@ -577,8 +577,7 @@ if it is missing. An existing **REL** profile becomes Default with the same ID a
 settings. Edit Default's configuration in the profiles list; its name is fixed
 and it cannot be deleted. Default does not use the custom-profile allowance.
 Profiles can use a configured proxy and imported cookies or passwords. The Profiles
-list includes a **Browser Identity** column showing Private, Chrome, Custom,
-or Native.
+list includes a **Browser Identity** column showing Chromium (Baseline), Balanced, Private, Chrome or Custom.
 
 In the Profile editor, **Starting URL** optionally names the HTTP or HTTPS page
 to open when REL creates a Session from that Profile. Leave it empty to create
@@ -700,21 +699,34 @@ requiring a saved Profile.
 
 ## Browser identity
 
-**Private** enables the full privacy preset. **Chrome** starts from Private and
-adds a Chrome-like browser identity while retaining its protections. **Native**
-uses upstream Chromium defaults and CEF’s embedding integration. Its only REL
-source patch adds screenshot capture to CEF. Native excludes the privacy and
-identity patches. Passing every applicable
-fingerprinting goal is the Private identity's objective, not a universal guarantee.
+Choose one of three modes in **Browser Identity** when creating a Session,
+editing a Profile or changing an existing Session in the bottom panel.
 
+- **Chromium (Baseline)** uses the upstream Chromium defaults without REL
+  fingerprint overrides. It requires the Native engine build and a restart.
+  The only REL source patch on that build enables CEF screenshot capture.
+- **Balanced** is the default on the patched engine. It protects device
+  details while limiting changes that can trigger tampering warnings.
+  Canvas text stays consistent within each Session. Sites can request
+  detailed browser hints, use installed fonts and start embedded audio.
+- **Private** applies the strongest protections. It varies rendering by
+  site and limits local fonts, detailed browser hints and embedded offline
+  audio. Sites may notice the restrictions or require a click to start audio.
+
+Sites can still recognize a Session or flag changes in any mode. Switching
+between Balanced and Private preserves cookies, proxy and content settings.
+Explicitly grouped Sessions share the change. The Chromium baseline uses
+separate storage.
+
+Under **Advanced**, **Chrome** uses Balanced protection with Google Chrome branding.
 **Custom** lets you modify a copy of an identity. Choose **Custom** or
 **New Browser Identity…**, change supported controls, then choose **Use Identity**.
 Cancel preserves the previous identity. **Edit** reopens Custom settings.
-Starting from Native leaves the privacy controls off; starting from Chrome keeps
-Private's controls and Chrome branding. Existing explicit privacy-off Chrome
-configurations remain Custom; selecting Chrome restores the full privacy preset.
+Starting from Chromium (Baseline) leaves the privacy controls off; starting from Chrome keeps
+Balanced controls and Chrome branding.
 
-Custom offers language/locale, timezone, CPU-thread, network, device, graphics and
+In Custom, **Protection** selects the Balanced or Private behavior for enabled
+controls. Custom offers language/locale, timezone, CPU-thread, network, device, graphics and
 audio controls. You can edit the accepted memory, screen width/height/available
 height, scale, storage quota and coherent graphics adapter values rather than
 using only a preset. Blank values inherit the device preset. Switching device
@@ -731,16 +743,16 @@ choose an explicit accepted Chrome version or follow the bundled engine version.
 
 ### Engine builds and restart requirements
 
-CEF loads once per app process. Native and Private-derived identities therefore
+CEF loads once per app process. Native and patched identities therefore
 require separate engine builds and an app restart in this implementation.
-Private, Chrome and Custom run on the Private engine. Native requires the
+Balanced, Private, Chrome and Custom run on the Private engine. Native requires the
 separate Native build. REL rejects incompatible combinations before browser
 creation. Disabling all Custom controls leaves the Private engine in place.
 
 Upstream Native preserves the current page, cookies and browser storage, but does
 not restore the saved Back/Forward stack across app restarts. That restoration
 requires REL’s navigation-history source patch. A startup blank entry is not the
-previous saved page. Private, Chrome and Custom retain the patched restoration.
+previous saved page. Balanced, Private, Chrome and Custom retain the patched restoration.
 
 For development, select the engine through the supported app build entry point:
 
@@ -831,22 +843,33 @@ On the patched engine, Chromium generates the User-Agent with its product versio
 reduced to `MAJOR.0.0.0`, using the bundled engine's current major. Native retains
 upstream CEF's default User-Agent without REL's product override. The engine owns
 the base brand list and client hints; Chrome branding uses the supported identity
-controls described above. High-entropy client hints can expose the engine's full
-version when requested by a site.
+controls described above. With Private protection and Device details enabled, sites see only the browser
+brands with major versions, platform and mobile flag in User-Agent client hints.
+With Balanced protection or Device details off, sites can request the full version and CPU details.
 
-Graphics protection applies the canvas policy and selected WebGL identity.
-Configured unmasked vendor and renderer strings preserve Chromium’s native GPU
-query before applying the selected identity; extension gating and context-loss
-behavior remain native.
-WebGL pixel reads and exports preserve actual rendered values in every identity;
-curated profiles do not add per-seed WebGL pixel noise. Curated graphics profiles
-make WebGPU unavailable. A `graphics_profile` of
-`native` preserves native WebGL and WebGPU while allowing independent,
-Session-stable canvas text geometry and antialias coverage for eligible solid
-text, including translucent fills. Fully covered glyphs preserve the requested
-opacity, and transparent pixels remain exact; gradient, stroke, effect and
-wide-gamut coverage stays native. Pixel reads expose
-actual rendered values.
+Balanced, Private, Chrome and Custom use CPU rendering for 2D canvas, including when
+graphics overrides are off. This keeps pixel reads and PNG exports consistent,
+but can slow down drawing-intensive pages. Native keeps Chromium’s default
+acceleration policy.
+
+Balanced uses a session-wide canvas text scale and glyph coverage. It keeps
+ordinary path fills, installed font availability and WebGL sample positions.
+The WebGL debug extension reports the selected adapter model when available.
+
+Private graphics protection scopes canvas text geometry, eligible solid text and path
+edge coverage, and the visibility of selected decorative local fonts to each
+Session and top-level origin. Pages may use fallback fonts. Downloaded fonts
+remain available. The native canvas setting disables these linked protections.
+
+Under Private protection, the curated Apple adapter reports the generic `Apple Inc.` and `Apple GPU`
+labels through the WebGL debug renderer extension. Other curated adapters
+withhold the extension. All curated profiles limit WebGL extensions and make
+WebGPU unavailable. On supported devices Private varies the positions of
+four antialiasing samples per pixel in the default WebGL drawing buffer.
+The sample count stays the same. A `graphics_profile` of `native`
+preserves native WebGL and WebGPU independently of canvas protection. All
+profiles preserve actual pixel reads and exports. See
+[Session graphics settings](SESSIONS.md) for the rendering tradeoffs.
 Native input and unlisted surfaces retain their native behavior.
 
 Configured screen dimensions describe the display. Outer window dimensions
@@ -855,15 +878,18 @@ configuration; these controls do not resize the page viewport.
 
 The patched engine's WebRTC default restricts non-proxied UDP connections. Audio
 protection's **Standardized (48 kHz)** setting uses 48 kHz for real-time contexts
-that omit a sample rate. Explicit rates, offline rendering, oscillator signals,
-buffers, silence, and analyser reads remain native. **Native audio** retains
-device-preferred default rates. Audio and CPU thread-count controls operate
+that omit a sample rate. With Private protection, an embedded frame whose origin differs from the main
+page must receive user activation before rendering offline audio. An embedded
+player may need to retry after a click or keypress. The main page can prepare
+audio on load. Explicit rates and audio samples stay unchanged. **Native audio**
+keeps device-preferred rates and permits unattended rendering in embedded
+frames. Audio and CPU thread-count controls operate
 independently of graphics and device surfaces.
 
-An identity profile is a compatibility tool, not an anonymity guarantee. Its
-seed is stable across sites in that Session, so sites may still correlate
-visits. Network identity is also separate: use a Session proxy when traffic
-must leave through another route. Proxied Sessions prevent WebRTC from using a
+An identity profile cannot guarantee anonymity. Sites may still correlate visits
+through stable characteristics such as screen dimensions or the selected GPU
+identity. Network identity is separate. Use a Session proxy when traffic must
+leave through another route. Proxied Sessions prevent WebRTC from using a
 non-proxied UDP route, but REL does not turn a direct Session into a VPN.
 
 ## Integration reports

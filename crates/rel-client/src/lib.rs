@@ -3304,8 +3304,20 @@ pub struct HttpRule {
     pub action: HttpRuleAction,
 }
 
+#[derive(Clone, Copy, Debug, Serialize, PartialEq)]
+#[serde(rename_all = "snake_case")]
+pub enum BrowserIdentity {
+    /// Upstream Chromium baseline. Requires the Native engine build.
+    Chromium,
+    Balanced,
+    Private,
+}
+
 #[derive(Clone, Debug, Serialize, PartialEq)]
 pub struct ProfileCreateRequest {
+    /// App-owned preset. Mutually exclusive with an explicit fingerprint profile.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub browser_identity: Option<BrowserIdentity>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub http_rules: Option<Vec<HttpRule>>,
     pub name: String,
@@ -3368,6 +3380,8 @@ pub struct FingerprintProfile {
     pub storage_quota_bytes: u64,
     pub canvas_noise_mode: FingerprintNoiseMode,
     pub audio_noise_mode: FingerprintNoiseMode,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub balanced_protection: Option<bool>,
 }
 
 #[derive(Clone, Copy, Debug, Deserialize, Serialize, PartialEq)]
@@ -5058,6 +5072,7 @@ mod tests {
     #[test]
     fn fingerprint_round_trip_preserves_locale_mode_and_selected_controls() {
         let mut value = profile_json()["fingerprint_profile"].clone();
+        value["balanced_protection"] = json!(true);
         value["locale_mode"] = json!("custom");
         value["locale"] = json!("fr-CA");
         value["overrides"] = json!(["locale", "audio"]);
@@ -5561,6 +5576,7 @@ mod tests {
                 image_size_limit_kb: Some(10),
                 includes_cookies: Some(false),
                 includes_passwords: Some(false),
+                browser_identity: None,
                 fingerprint_profile: Change::Unchanged,
             })
             .unwrap();

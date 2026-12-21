@@ -852,7 +852,7 @@ using `https://ipwho.is/`. Country-to-language selection uses macOS locale data.
 No configured country means the user's preferred language when detection is off.
 Custom fingerprint locales take precedence and disabled language controls stay native.
 Detection applies the exit timezone only when the identity's timezone override
-is enabled. Private and Private-derived Chrome enable it by default. Custom's
+is enabled. Balanced, Chrome and Private enable it by default. Custom's
 disabled timezone control stays off, and Native remains unprofiled even when the
 proxy's location is known. Saved manual timezone values remain unchanged.
 
@@ -1237,8 +1237,10 @@ A profile resource is:
   archive columns remain for schema compatibility.
 - `POST /v1/profiles` requires a case-insensitively unique `name`; it accepts
   the proxy, filtering, browser-data inclusion, and `fingerprint_profile`
-  fields above and returns `data.profile`. Omitting `fingerprint_profile` uses
-  the Private template. Set it to `null` for native Chromium identity.
+  fields above and returns `data.profile`. Set `browser_identity` to
+  `chromium`, `balanced` or `private` to use an app preset. Choose either
+  `browser_identity` or `fingerprint_profile`. Omitting both uses Balanced.
+  Set `fingerprint_profile` to `null` for native Chromium identity.
 - `viewport_preset` is optional: `null` (App Default), `fitWindow`, `desktop`
   (1440w), `wideLaptop` (1280w), `laptop` (1024w), `tablet` (768w), or `mobile`
   (320w). `POST /v1/profiles` stores the default for new sessions. On
@@ -1402,10 +1404,18 @@ app-owned template without changing sessions already created from it.
 The fingerprint object is an identity template. Every session creation path
 copies the selected profile through the agent. It preserves the template settings and generates a fresh
 seed before the session's Chromium context is used. New profiles and Custom
-sessions use Private when `fingerprint_profile` is omitted; explicit null
+sessions use Balanced when `fingerprint_profile` is omitted; explicit null
 keeps native values. `POST /v1/sessions` also accepts `fingerprint_profile` as a
 direct override of the selected configuration.
 
+
+Within a fingerprint object, `balanced_protection: true` selects Balanced
+behavior for enabled controls. Omission or `false` retains Private behavior
+for compatibility with saved objects. Non-boolean values are rejected.
+Balanced allows detailed UA hints, uses Session-wide canvas text scale and
+glyph coverage, leaves local fonts and path fills unchanged, reports the
+curated WebGL adapter model, keeps ordinary WebGL sample positions and permits
+embedded offline audio on load. Disabled controls stay disabled.
 
 Fingerprint profiles also accept an optional `overrides` array. Omit the field
 to enable all supported overrides, or provide an explicit list to leave
@@ -1413,15 +1423,15 @@ all unlisted controls native. An empty array applies no overrides. All existing
 profile value fields remain required and validated; inactive values are stored
 for later editing, but are not sent as browser overrides.
 
-| Override | Applied behavior |
+| Override | Applied behavior with Private protection |
 | --- | --- |
 | `locale` | Language preferences and locale, applied only when resolved values differ from native |
 | `timezone` | IANA timezone |
 | `hardware_concurrency` | CPU thread count shared by windows, frames, and all worker types |
 | `network` | Network information profile |
-| `device_surfaces` | Linked memory, touch, screen/pixel ratio, PDF plugin fallback, and storage quota controls |
-| `graphics` | Canvas typography/eligible solid-text coverage, including translucent fills, and the selected graphics profile. Full glyph coverage retains requested opacity. `graphics_profile: "native"` preserves native WebGL/WebGPU; curated GPU profiles apply WebGL identity/extensions and make WebGPU unavailable. All profiles preserve actual WebGL pixel reads and exports. |
-| `audio` | Shared 48 kHz default for real-time audio in `deterministic` mode; explicit rates, offline rendering, signals, buffers, and analysers stay native |
+| `device_surfaces` | Linked memory, touch, screen/pixel ratio, PDF plugin fallback, storage quota and UA client hint controls |
+| `graphics` | Protected canvas links text geometry, eligible solid text and path edge coverage, and visibility of selected decorative local fonts. With `apple-m2`, `WEBGL_debug_renderer_info` reports `Apple Inc.` and `Apple GPU` where supported. Other curated adapters withhold this extension. Curated GPU profiles limit other extensions, vary sample positions for eligible four-sample default buffers and make WebGPU unavailable. Rendering choices are scoped to Session and top-level origin. `graphics_profile: "native"` preserves native WebGL and WebGPU. All profiles preserve actual pixel reads and exports. |
+| `audio` | In `deterministic` mode real-time audio defaults to 48 kHz and offline rendering in cross-origin frames requires user activation. Explicit rates and audio samples stay native. |
 
 With `device_surfaces` enabled, `device_memory_gib` supplies both JavaScript
 device memory and the `Device-Memory` / `Sec-CH-Device-Memory` HTTP hints.
@@ -1450,8 +1460,9 @@ by app, CLI, SDK, MCP, and restored sessions when their Chromium contexts are
 prepared. Proxy routing, data, and the remaining privacy controls are unchanged.
 
 Browser identity overrides have been removed. Chromium generates the User-Agent
-with a reduced product version and supplies native platform and client hints for every session, including
-legacy full profiles. The retired `identity` selection is accepted only to read
+with a reduced product version and supplies the native platform. Under Private protection the
+`device_surfaces` control limits UA hints on pages, in workers and in HTTP
+requests to brands with major versions, mobile status and platform. The retired `identity` selection is accepted only to read
 old profiles and is removed during normalization. Stored browser identity fields
 remain required for the existing schema but do not override browser identity.
 
@@ -1461,16 +1472,19 @@ non-array values are rejected. Saving the profile preserves this list through
 export/import. Missing lists in older profiles enable the remaining supported overrides.
 
 On the Private engine, new profile drafts and Custom session defaults use
-**Private**, enabling all seven supported controls. **Chrome** inherits those
+**Balanced**. Both Balanced and Private enable all seven controls. **Chrome** inherits Balanced’s
 protections and adds Chrome branding. Choose **Custom** to edit supported values
 and toggles; the editor also exposes accepted device, seed and Chrome-version
 values. Profile forms open a separate editor; **Use Identity** applies the draft.
 See the [app guide](APP.md#browser-identity) for the controls and engine build
 selection commands.
 
-Custom saves an explicit `overrides` list, including when all controls are on or
-off, and therefore reopens as Custom. Private and Chrome use the omitted-list full
-preset; selecting either resets custom values while retaining the Session seed.
+**Chromium (Baseline)** uses `browser_identity: "chromium"` on creation.
+It resolves to `fingerprint_profile: null` and requires the Native engine.
+Custom saves an explicit `overrides` list.
+Balanced, Chrome and Private omit the list and enable all controls.
+Chrome uses `balanced_protection: true` and engine-linked Chrome branding.
+Selecting a preset resets custom values while retaining the Session seed.
 Native saves a null fingerprint and requires the verified Native CEF engine.
 It does not merely disable controls on the patched engine. Engine selection is a
 build/restart choice; incompatible identity/engine combinations fail explicitly.
@@ -1479,7 +1493,7 @@ A compatible identity change recreates the Session's context, not the engine.
 REL's patched engine reduces its UA product version. Native leaves that setting
 to upstream CEF. Platform metadata stays host-native; Custom can choose supported
 Chrome branding/version values but cannot supply arbitrary identity internals.
-High-entropy hints can expose the engine version. Device and graphics surfaces
+With `device_surfaces` off, sites can request full versions through UA hints. Device and graphics surfaces
 remain linked groups; build-time removals and fixed integration are explicit
 exceptions, not per-Session switches.
 

@@ -1394,12 +1394,17 @@ fn parse_profile_create(mut args: Arguments) -> Result<CliCommand, CliError> {
             }
             "--browser-identity" => {
                 let value = args.option_value(&option, inline)?;
-                if !matches!(value.as_str(), "private" | "native") {
-                    return Err(CliError::Message(
-                        "--browser-identity must be private or native".to_string(),
-                    ));
-                }
-                set_once(&mut browser_identity, value, &option)?;
+                let preset = match value.as_str() {
+                    "chromium" => client::BrowserIdentity::Chromium,
+                    "balanced" => client::BrowserIdentity::Balanced,
+                    "private" => client::BrowserIdentity::Private,
+                    _ => {
+                        return Err(CliError::Message(
+                            "--browser-identity must be chromium, balanced or private".to_string(),
+                        ))
+                    }
+                };
+                set_once(&mut browser_identity, preset, &option)?;
             }
             "-h" | "--help" => return Err(CliError::Help(profile_help())),
             _ => return Err(args.unknown_option(&option, "profile create")),
@@ -1408,13 +1413,9 @@ fn parse_profile_create(mut args: Arguments) -> Result<CliCommand, CliError> {
     let name = name
         .filter(|value| !value.trim().is_empty())
         .ok_or_else(|| CliError::Message("profile create requires --name NAME".to_string()))?;
-    // Private is the app-owned default. Do not duplicate engine-specific identity templates.
-    let fingerprint_profile = if browser_identity.as_deref() == Some("native") {
-        Change::Clear
-    } else {
-        Change::Unchanged
-    };
+    // The app owns the preset values, including the default for an omitted selection.
     Ok(CliCommand::ProfileCreate(ProfileCreateRequest {
+        browser_identity,
         http_rules: None,
         name,
         proxy_alias,
@@ -1424,7 +1425,7 @@ fn parse_profile_create(mut args: Arguments) -> Result<CliCommand, CliError> {
         image_size_limit_kb: None,
         includes_cookies: None,
         includes_passwords: None,
-        fingerprint_profile,
+        fingerprint_profile: Change::Unchanged,
     }))
 }
 
@@ -2090,7 +2091,7 @@ Use the REL app for passphrase-protected credential transfers."
 fn profile_help() -> String {
     "Usage:\n  \
 rel profile list\n  \
-rel profile create --name NAME [--proxy ALIAS] [--viewport PRESET] [--browser-identity private|native]\n  \
+rel profile create --name NAME [--proxy ALIAS] [--viewport PRESET] [--browser-identity chromium|balanced|private]\n  \
 rel profile export NAME [--output PATH]\n  \
 rel profile export --all --output DIRECTORY\n  \
 rel profile import DIRECTORY --all\n  \
@@ -2264,28 +2265,53 @@ mod tests {
         assert_eq!(
             serde_json::to_value(request).unwrap(),
             serde_json::json!({
-                "name":"Research", "proxy_alias":"isp", "viewport_preset":"desktop", "adblock_enabled":true
+                "name":"Research", "proxy_alias":"isp", "viewport_preset":"desktop", "adblock_enabled":true,
+                "browser_identity":"private"
             })
         );
-        let CliCommand::ProfileCreate(request) = parse(&[
-            "profile",
-            "create",
-            "--name=Native",
-            "--browser-identity=native",
-        ])
-        .unwrap() else {
+        for (name, wire) in [("chromium", "chromium"), ("balanced", "balanced")] {
+            let CliCommand::ProfileCreate(request) = parse(&[
+                "profile",
+                "create",
+                "--name",
+                "Example",
+                "--browser-identity",
+                name,
+            ])
+            .unwrap() else {
+                panic!("expected profile create")
+            };
+            let value = serde_json::to_value(request).unwrap();
+            assert_eq!(value["browser_identity"], wire);
+            assert!(value.get("fingerprint_profile").is_none());
+        }
+        let CliCommand::ProfileCreate(defaults) =
+            parse(&["profile", "create", "--name", "Example"]).unwrap()
+        else {
             panic!("expected profile create")
         };
         assert_eq!(
-            serde_json::to_value(request).unwrap(),
-            serde_json::json!({
-                "name":"Native", "fingerprint_profile":null, "adblock_enabled":true
-            })
+            serde_json::to_value(defaults).unwrap(),
+            serde_json::json!({"name":"Example", "adblock_enabled":true})
         );
         for invalid in [
+            vec![
+                "profile",
+                "create",
+                "--name=Test",
+                "--browser-identity=native",
+            ],
             vec!["profile", "create"],
             vec!["profile", "create", "--name", " "],
             vec!["profile", "create", "--name", "R", "--viewport", "unknown"],
+            vec![
+                "profile",
+                "create",
+                "--name",
+                "R",
+                "--browser-identity",
+                "blending-in",
+            ],
             vec![
                 "profile",
                 "create",

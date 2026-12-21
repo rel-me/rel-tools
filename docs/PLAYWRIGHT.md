@@ -118,7 +118,7 @@ Sessions concurrently.
 
 | Option | Meaning |
 | --- | --- |
-| `profile="Private"` | Explicit existing REL Profile copied into every new page Session. Omitting it uses the configured Default Profile, or `Private` if unset. |
+| `profile="Private"` | Explicit existing REL Profile copied into every new page Session. Omitting it uses the configured Default Profile, or Balanced in a new Custom configuration if unset. |
 | `session_id="Session12"` | Use one existing persistent Session instead of creating one. |
 | `group="crawler-run"` | Group assigned to Sessions created by this Browser. A unique group is generated when omitted. |
 | `persist=False` | Leave adapter-created Sessions open after close when true. Existing Sessions are never deleted. |

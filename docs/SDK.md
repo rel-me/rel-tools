@@ -533,11 +533,12 @@ data after their source profile is changed or deleted. REL Free includes one
 custom Profile. Additional saved Profiles require Pro. See
 [Free and Pro](APP.md#free-and-pro).
 
-`ProfileCreateRequest::fingerprint_profile` uses `Change::Unchanged` to select
-the default compatibility template, `Change::Clear` for native Chromium, and
-`Change::Set(profile)` for explicit identity settings. REL.app preserves those
-settings but generates a fresh seed whenever it creates a session from the
-profile. New configurations use Private; explicit native identity stays native.
+Set `ProfileCreateRequest::browser_identity` to `Some(BrowserIdentity::Chromium)`,
+`Some(BrowserIdentity::Balanced)` or `Some(BrowserIdentity::Private)` and leave
+`fingerprint_profile` at `Change::Unchanged`. Omitting both selects Balanced.
+Chromium requires the Native build. For explicit settings, omit
+`browser_identity` and use `Change::Set(profile)` for a custom fingerprint or
+`Change::Clear` for the Chromium baseline. Each new profiled Session gets a fresh seed.
 
 `Session::project_id` identifies the owning Project. `Session::group_id` is
 optional and present only for deliberately shared state. `profile_id` may be
