@@ -1469,8 +1469,13 @@ values. Profile forms open a separate editor; **Use Identity** applies the draft
 See the [app guide](APP.md#browser-identity) for the controls and engine build
 selection commands.
 
-Custom saves an explicit `overrides` list, including when all controls are on or
-off, and therefore reopens as Custom. Private and Chrome use the omitted-list full
+**Blending In** uses a non-null macOS fingerprint profile with `overrides: []`,
+`locale_mode: "automatic"`, `graphics_profile: "native"`, `canvas_noise_mode: "native"`
+and `audio_noise_mode: "native"`. It omits Chrome branding. These fields select
+the mode in the app. There is no separate RPC mode field.
+
+Custom saves an explicit `overrides` list. A profile matching the Blending In
+settings reopens as Blending In. Private and Chrome use the omitted-list full
 preset; selecting either resets custom values while retaining the Session seed.
 Native saves a null fingerprint and requires the verified Native CEF engine.
 It does not merely disable controls on the patched engine. Engine selection is a

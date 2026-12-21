@@ -577,7 +577,7 @@ if it is missing. An existing **REL** profile becomes Default with the same ID a
 settings. Edit Default's configuration in the profiles list; its name is fixed
 and it cannot be deleted. Default does not use the custom-profile allowance.
 Profiles can use a configured proxy and imported cookies or passwords. The Profiles
-list includes a **Browser Identity** column showing Private, Chrome, Custom,
+list includes a **Browser Identity** column showing Blending In, Private, Chrome, Custom,
 or Native.
 
 In the Profile editor, **Starting URL** optionally names the HTTP or HTTPS page
@@ -700,12 +700,24 @@ requiring a saved Profile.
 
 ## Browser identity
 
-**Private** enables the full privacy preset. **Chrome** starts from Private and
-adds a Chrome-like browser identity while retaining its protections. **Native**
-uses upstream Chromium defaults and CEF’s embedding integration. Its only REL
-source patch adds screenshot capture to CEF. Native excludes the privacy and
-identity patches. Passing every applicable
-fingerprinting goal is the Private identity's objective, not a universal guarantee.
+Choose one of two modes in **Browser Identity** when creating a Session,
+editing a Profile or changing an existing Session in the bottom panel.
+
+- **Blending In** uses Chromium’s usual device, graphics, audio, locale and
+  timezone values. Sites can request detailed browser and device information
+  and may recognize this Mac across visits. REL keeps independent Sessions’
+  cookies and site data separate. It still uses the patched engine, including
+  CPU rendering for 2D canvas.
+- **Private** is the default on the patched engine. It enables all seven
+  privacy controls, limits detailed browser hints and varies some drawing
+  results across sites and Sessions. Sites may notice these protections.
+
+Neither mode guarantees anonymity. Changing modes keeps existing Session data,
+proxy and content settings. Explicitly grouped Sessions share the change.
+
+Under **Advanced**, **Chrome** adds Chrome branding to Private’s protections.
+**Native** requires a separate upstream Chromium build and a restart.
+Its only REL source patch adds screenshot capture to CEF.
 
 **Custom** lets you modify a copy of an identity. Choose **Custom** or
 **New Browser Identity…**, change supported controls, then choose **Use Identity**.
@@ -733,14 +745,14 @@ choose an explicit accepted Chrome version or follow the bundled engine version.
 
 CEF loads once per app process. Native and Private-derived identities therefore
 require separate engine builds and an app restart in this implementation.
-Private, Chrome and Custom run on the Private engine. Native requires the
+Blending In, Private, Chrome and Custom run on the Private engine. Native requires the
 separate Native build. REL rejects incompatible combinations before browser
 creation. Disabling all Custom controls leaves the Private engine in place.
 
 Upstream Native preserves the current page, cookies and browser storage, but does
 not restore the saved Back/Forward stack across app restarts. That restoration
 requires REL’s navigation-history source patch. A startup blank entry is not the
-previous saved page. Private, Chrome and Custom retain the patched restoration.
+previous saved page. Blending In, Private, Chrome and Custom retain the patched restoration.
 
 For development, select the engine through the supported app build entry point:
 
@@ -835,7 +847,7 @@ controls described above. With Device details enabled, sites see only the browse
 brands with major versions, platform and mobile flag in User-Agent client hints.
 With Device details off, sites can request the full version and CPU details.
 
-Private, Chrome and Custom use CPU rendering for 2D canvas, including when
+Blending In, Private, Chrome and Custom use CPU rendering for 2D canvas, including when
 graphics overrides are off. This keeps pixel reads and PNG exports consistent,
 but can slow down drawing-intensive pages. Native keeps Chromium’s default
 acceleration policy.
