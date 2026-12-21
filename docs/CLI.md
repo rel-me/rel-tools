@@ -67,7 +67,7 @@ rel proxy delete ALIAS
 rel proxy export ALIAS [--output PATH]
 rel proxy import FILE [--alias ALIAS]
 rel profile list
-rel profile create --name NAME [--proxy ALIAS] [--viewport PRESET] [--browser-identity blending-in|balanced|private|native]
+rel profile create --name NAME [--proxy ALIAS] [--viewport PRESET] [--browser-identity chromium|balanced|private]
 rel profile export NAME [--output PATH]
 rel profile import FILE [--name NAME]
 rel session list
@@ -627,9 +627,10 @@ saved proxy; omission uses direct networking. `--viewport` accepts `fitWindow`,
 `mobile` (320w). Omission inherits the app default. These are width presets,
 not device screen identity settings.
 
-`--browser-identity` accepts `blending-in`, `balanced` (the default), `private`
-or `native`. The app supplies the [identity presets](APP.md#browser-identity).
-Native requires a separate upstream engine build and restart.
+`--browser-identity` accepts `chromium` (baseline), `balanced` (the default)
+or `private`. The app supplies the [identity presets](APP.md#browser-identity).
+Chromium requires the Native engine build and a restart. The existing
+`native` spelling still requests the same baseline with a null fingerprint.
 New profiles enable AdBlock. Creating a profile does not modify existing
 Tab Groups. The command returns the ordinary RPC envelope with `data.profile`,
 including its saved `viewport_preset`.

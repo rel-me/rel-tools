@@ -1238,7 +1238,7 @@ A profile resource is:
 - `POST /v1/profiles` requires a case-insensitively unique `name`; it accepts
   the proxy, filtering, browser-data inclusion, and `fingerprint_profile`
   fields above and returns `data.profile`. Set `browser_identity` to
-  `blending_in`, `balanced` or `private` to use an app preset. Choose either
+  `chromium`, `balanced` or `private` to use an app preset. Choose either
   `browser_identity` or `fingerprint_profile`. Omitting both uses Balanced.
   Set `fingerprint_profile` to `null` for native Chromium identity.
 - `viewport_preset` is optional: `null` (App Default), `fitWindow`, `desktop`
@@ -1479,13 +1479,11 @@ values. Profile forms open a separate editor; **Use Identity** applies the draft
 See the [app guide](APP.md#browser-identity) for the controls and engine build
 selection commands.
 
-**Blending In** uses a non-null macOS fingerprint profile with `overrides: []`,
-`locale_mode: "automatic"`, `graphics_profile: "native"`, `canvas_noise_mode: "native"`
-and `audio_noise_mode: "native"`. It omits Chrome branding. These fields select
-the mode in the app. Profile creation also accepts the preset name described above.
-
-Custom saves an explicit `overrides` list. A profile matching the Blending In
-settings reopens as Blending In. Private and Chrome use the omitted-list full
+**Chromium (Baseline)** uses `browser_identity: "chromium"` on creation.
+It resolves to `fingerprint_profile: null` and requires the Native engine.
+Custom saves an explicit `overrides` list. Existing Blending In configurations
+with an empty list remain Custom on the patched engine.
+Private and Chrome use the omitted-list full
 preset; selecting either resets custom values while retaining the Session seed.
 Native saves a null fingerprint and requires the verified Native CEF engine.
 It does not merely disable controls on the patched engine. Engine selection is a

@@ -48,17 +48,18 @@ Browser fingerprint controls are scoped to that Session's state owner. Selecting
 the `graphics` override without `device_surfaces` preserves native device memory
 and storage-quota reporting in workers while applying the graphics policy.
 
-The **Blending In**, **Balanced** and **Private** [browser modes](APP.md#browser-identity)
-share the patched engine. Blending In uses Chromium’s ordinary values for
-device details, graphics and audio. Balanced is the default for new configurations.
+The [browser modes](APP.md#browser-identity) include **Chromium (Baseline)**,
+**Balanced** and **Private**. Chromium uses unmodified fingerprint settings
+on the separate Native engine build. Balanced is the default on the patched
+engine and aims to limit tampering warnings while protecting privacy.
 It protects device details and uses session-wide canvas text metrics and glyph
 coverage. Fonts, path fills and WebGL sample positions keep their usual behavior.
 The debug renderer extension can report the curated adapter model. Private adds
 site-specific rendering and limits more browser information.
-All three keep independent Sessions separate. Changing modes preserves existing
-cookies and site data.
+All three keep independent Sessions separate. Switching between Balanced and Private preserves existing
+cookies and site data. Chromium requires a restart and uses separate storage.
 
-Blending In, Balanced, Private, Chrome and Custom use CPU rendering for 2D canvas so repeated reads and
+Balanced, Private, Chrome and Custom use CPU rendering for 2D canvas so repeated reads and
 PNG exports use the same rounding for translucent pixels. This engine setting
 also applies when graphics overrides are off. Drawing-intensive pages may run
 more slowly. Native keeps Chromium’s default acceleration policy. This setting

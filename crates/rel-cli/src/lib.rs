@@ -1394,17 +1394,17 @@ fn parse_profile_create(mut args: Arguments) -> Result<CliCommand, CliError> {
             }
             "--browser-identity" => {
                 let value = args.option_value(&option, inline)?;
-                let preset =
-                    match value.as_str() {
-                        "blending-in" => Some(client::BrowserIdentity::BlendingIn),
-                        "balanced" => Some(client::BrowserIdentity::Balanced),
-                        "private" => Some(client::BrowserIdentity::Private),
-                        "native" => None,
-                        _ => return Err(CliError::Message(
-                            "--browser-identity must be blending-in, balanced, private or native"
-                                .to_string(),
-                        )),
-                    };
+                let preset = match value.as_str() {
+                    "chromium" => Some(client::BrowserIdentity::Chromium),
+                    "balanced" => Some(client::BrowserIdentity::Balanced),
+                    "private" => Some(client::BrowserIdentity::Private),
+                    "native" => None,
+                    _ => {
+                        return Err(CliError::Message(
+                            "--browser-identity must be chromium, balanced or private".to_string(),
+                        ))
+                    }
+                };
                 set_once(&mut browser_identity, preset, &option)?;
             }
             "-h" | "--help" => return Err(CliError::Help(profile_help())),
@@ -2096,7 +2096,7 @@ Use the REL app for passphrase-protected credential transfers."
 fn profile_help() -> String {
     "Usage:\n  \
 rel profile list\n  \
-rel profile create --name NAME [--proxy ALIAS] [--viewport PRESET] [--browser-identity blending-in|balanced|private|native]\n  \
+rel profile create --name NAME [--proxy ALIAS] [--viewport PRESET] [--browser-identity chromium|balanced|private]\n  \
 rel profile export NAME [--output PATH]\n  \
 rel profile export --all --output DIRECTORY\n  \
 rel profile import DIRECTORY --all\n  \
@@ -2274,7 +2274,7 @@ mod tests {
                 "browser_identity":"private"
             })
         );
-        for (name, wire) in [("blending-in", "blending_in"), ("balanced", "balanced")] {
+        for (name, wire) in [("chromium", "chromium"), ("balanced", "balanced")] {
             let CliCommand::ProfileCreate(request) = parse(&[
                 "profile",
                 "create",
@@ -2318,6 +2318,14 @@ mod tests {
             vec!["profile", "create"],
             vec!["profile", "create", "--name", " "],
             vec!["profile", "create", "--name", "R", "--viewport", "unknown"],
+            vec![
+                "profile",
+                "create",
+                "--name",
+                "R",
+                "--browser-identity",
+                "blending-in",
+            ],
             vec![
                 "profile",
                 "create",

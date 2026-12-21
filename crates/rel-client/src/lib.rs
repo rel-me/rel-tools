@@ -3307,7 +3307,8 @@ pub struct HttpRule {
 #[derive(Clone, Copy, Debug, Serialize, PartialEq)]
 #[serde(rename_all = "snake_case")]
 pub enum BrowserIdentity {
-    BlendingIn,
+    /// Upstream Chromium baseline. Requires the Native engine build.
+    Chromium,
     Balanced,
     Private,
 }
