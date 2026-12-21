@@ -852,7 +852,7 @@ using `https://ipwho.is/`. Country-to-language selection uses macOS locale data.
 No configured country means the user's preferred language when detection is off.
 Custom fingerprint locales take precedence and disabled language controls stay native.
 Detection applies the exit timezone only when the identity's timezone override
-is enabled. Private and Private-derived Chrome enable it by default. Custom's
+is enabled. Balanced, Chrome and Private enable it by default. Custom's
 disabled timezone control stays off, and Native remains unprofiled even when the
 proxy's location is known. Saved manual timezone values remain unchanged.
 
@@ -1472,7 +1472,7 @@ non-array values are rejected. Saving the profile preserves this list through
 export/import. Missing lists in older profiles enable the remaining supported overrides.
 
 On the Private engine, new profile drafts and Custom session defaults use
-**Balanced**. Both Balanced and Private enable all seven controls. **Chrome** inherits Private's
+**Balanced**. Both Balanced and Private enable all seven controls. **Chrome** inherits Balanced’s
 protections and adds Chrome branding. Choose **Custom** to edit supported values
 and toggles; the editor also exposes accepted device, seed and Chrome-version
 values. Profile forms open a separate editor; **Use Identity** applies the draft.
@@ -1483,8 +1483,10 @@ selection commands.
 It resolves to `fingerprint_profile: null` and requires the Native engine.
 Custom saves an explicit `overrides` list. Existing Blending In configurations
 with an empty list remain Custom on the patched engine.
-Private and Chrome use the omitted-list full
-preset; selecting either resets custom values while retaining the Session seed.
+Balanced, Chrome and Private omit the list and enable all controls.
+Chrome uses `balanced_protection: true` and engine-linked Chrome branding.
+Previously saved Chrome profiles with Private protection keep that policy as
+Custom. Selecting a preset resets custom values while retaining the Session seed.
 Native saves a null fingerprint and requires the verified Native CEF engine.
 It does not merely disable controls on the patched engine. Engine selection is a
 build/restart choice; incompatible identity/engine combinations fail explicitly.

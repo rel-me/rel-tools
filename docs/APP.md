@@ -215,7 +215,7 @@ client hints, and fingerprint details. Select a built-in or saved named identity
 identity that any Session can select. Each Session copies the configuration and
 keeps independent browser data and its own seed. Saved identities are also listed
 in **Settings → Browser Identities**; deleting a template leaves existing Session
-configurations intact. Identity changes must match the currently loaded engine; an incompatible Native or Private-derived choice reports the build/restart requirement without changing the Session. See [Engine builds and restart requirements](#engine-builds-and-restart-requirements).
+configurations intact. Identity changes must match the currently loaded engine; an incompatible baseline or patched choice reports the build/restart requirement without changing the Session. See [Engine builds and restart requirements](#engine-builds-and-restart-requirements).
 
 An undo arrow beside a changed value resets that setting to the current source
 Profile default. It asks for confirmation before applying the reset and explains
@@ -719,13 +719,14 @@ Explicitly grouped Sessions share the change. The Chromium baseline uses
 separate storage. Previously saved Blending In settings reopen as Custom
 on the patched engine with the same controls.
 
-Under **Advanced**, **Chrome** adds Chrome branding to Private’s protections.
+Under **Advanced**, **Chrome** uses Balanced protection with Google Chrome branding.
 **Custom** lets you modify a copy of an identity. Choose **Custom** or
 **New Browser Identity…**, change supported controls, then choose **Use Identity**.
 Cancel preserves the previous identity. **Edit** reopens Custom settings.
 Starting from Chromium (Baseline) leaves the privacy controls off; starting from Chrome keeps
-Private's controls and Chrome branding. Existing explicit privacy-off Chrome
-configurations remain Custom; selecting Chrome restores the full privacy preset.
+Balanced controls and Chrome branding. Older Chrome configurations with Private
+protection or disabled controls reopen as Custom and keep their saved behavior.
+Select Chrome again to apply Balanced with Chrome branding.
 
 In Custom, **Protection** selects the Balanced or Private behavior for enabled
 controls. Custom offers language/locale, timezone, CPU-thread, network, device, graphics and
@@ -745,7 +746,7 @@ choose an explicit accepted Chrome version or follow the bundled engine version.
 
 ### Engine builds and restart requirements
 
-CEF loads once per app process. Native and Private-derived identities therefore
+CEF loads once per app process. Native and patched identities therefore
 require separate engine builds and an app restart in this implementation.
 Balanced, Private, Chrome and Custom run on the Private engine. Native requires the
 separate Native build. REL rejects incompatible combinations before browser

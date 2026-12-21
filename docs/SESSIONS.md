@@ -66,7 +66,7 @@ more slowly. Native keeps Chromium’s default acceleration policy. This setting
 does not disable WebGL or GPU compositing.
 
 With Private protection and graphics selected, `canvas_noise_mode: "deterministic"` links three
-protections. Private and Chrome enable them by default.
+protections. Private enables all three. Chrome uses Balanced with Chrome branding.
 
 - Text drawing and horizontal measurements use the same scale, within three
   parts per million of the original width.
@@ -90,7 +90,7 @@ and top-level origin. It can change the appearance of edges. Sample counts,
 application-created framebuffers and contexts with antialiasing disabled stay
 unchanged. Some Sessions can share a pattern or render identical images.
 
-Private, Chrome and Custom using Private protection with the curated Apple adapter report `Apple Inc.`
+Private and Custom using Private protection with the curated Apple adapter report `Apple Inc.`
 and `Apple GPU` through the optional `WEBGL_debug_renderer_info` extension.
 The `apple-m2` profile name stays in your configuration. Sites see the GPU
 family when the extension is supported. Other curated adapters withhold
