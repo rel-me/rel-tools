@@ -11,6 +11,10 @@ available on Free.
 Have your provider's proxy endpoint, port, username, and password ready. Use the
 proxy credentials from its dashboard, which may differ from your account login.
 
+REL automatically chooses an available local port for each independent browser
+Session. Sessions that share browser state use the same local port. The port
+can change when REL restarts. Keep using your provider’s port in proxy settings.
+
 ## Add a proxy
 
 1. Open **REL → Settings… → Proxies** and choose **Add Proxy**.
