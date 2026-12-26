@@ -2038,6 +2038,61 @@ impl ObservationFindArguments {
     }
 }
 
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct CreateSessionArguments {
+    project_id: String,
+    name: Option<String>,
+    group_id: Option<String>,
+    profile: Option<String>,
+    lifetime: Option<client::SessionLifetime>,
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct PingSessionArguments {
+    session_id: String,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct SessionTraceArguments {
+    session_id: String,
+    after: Option<String>,
+    limit: Option<usize>,
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct DebugBundleArguments {
+    session_id: String,
+    since_request_id: Option<String>,
+    include_html: Option<bool>,
+    include_screenshot: Option<bool>,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct NetworkRequestArguments {
+    session_id: String,
+    network_request_id: String,
+}
+#[derive(Deserialize, serde::Serialize)]
+#[serde(deny_unknown_fields)]
+struct NetworkCaptureArguments {
+    session_id: String,
+    enabled: bool,
+    resource_types: Option<Vec<String>>,
+    url_prefixes: Option<Vec<String>>,
+    status_codes: Option<Vec<u16>>,
+    max_bytes_per_response: Option<u64>,
+    max_total_bytes: Option<u64>,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct ListSessionsArguments {
+    project_id: Option<String>,
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -3204,59 +3259,4 @@ mod tests {
         input_writer.join().unwrap();
         server.join().unwrap();
     }
-}
-
-#[derive(Deserialize)]
-#[serde(deny_unknown_fields)]
-struct CreateSessionArguments {
-    project_id: String,
-    name: Option<String>,
-    group_id: Option<String>,
-    profile: Option<String>,
-    lifetime: Option<client::SessionLifetime>,
-}
-#[derive(Deserialize)]
-#[serde(deny_unknown_fields)]
-struct PingSessionArguments {
-    session_id: String,
-}
-
-#[derive(Deserialize)]
-#[serde(deny_unknown_fields)]
-struct SessionTraceArguments {
-    session_id: String,
-    after: Option<String>,
-    limit: Option<usize>,
-}
-#[derive(Deserialize)]
-#[serde(deny_unknown_fields)]
-struct DebugBundleArguments {
-    session_id: String,
-    since_request_id: Option<String>,
-    include_html: Option<bool>,
-    include_screenshot: Option<bool>,
-}
-
-#[derive(Deserialize)]
-#[serde(deny_unknown_fields)]
-struct NetworkRequestArguments {
-    session_id: String,
-    network_request_id: String,
-}
-#[derive(Deserialize, serde::Serialize)]
-#[serde(deny_unknown_fields)]
-struct NetworkCaptureArguments {
-    session_id: String,
-    enabled: bool,
-    resource_types: Option<Vec<String>>,
-    url_prefixes: Option<Vec<String>>,
-    status_codes: Option<Vec<u16>>,
-    max_bytes_per_response: Option<u64>,
-    max_total_bytes: Option<u64>,
-}
-
-#[derive(Deserialize)]
-#[serde(deny_unknown_fields)]
-struct ListSessionsArguments {
-    project_id: Option<String>,
 }
