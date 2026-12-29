@@ -1645,6 +1645,11 @@ permissions in that Session.
 - **Notification Received** runs when the Session displays an allowed website
   notification. Sharing notifications with the agent is optional.
 
+Right-click the Action in the sidebar or the Session’s Actions panel and
+choose **Disable Event** to pause its triggers. The row dims. You can still
+edit it or choose **Run Now**. Choose **Enable Event** to resume watching.
+If both events are selected, the command applies to both.
+
 Each event runs all steps in the Session it created, even when another tab is
 selected. REL reuses that Session after a restart or when you disable and
 re-enable the Action. Changing the page URL opens the new address in the same
