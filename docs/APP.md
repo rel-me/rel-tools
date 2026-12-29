@@ -1579,9 +1579,8 @@ unmodified defaults upgrade automatically; customized instructions are preserved
 For an Action installed from a setup, open its editor and choose **Review Setup**
 to review the imported setup and enable its Actions.
 
-In the Action editor, choose **Model** to override the session's model, or keep
-**Use Session Model** to inherit it. An unavailable saved model must be configured
-again or replaced before the Action can run.
+For Actions with prompts, choose **Model** to override the Project model, or
+keep **Use Project Model**. Actions with only Open URL steps need no AI model.
 
 For models with usage costs, **Budget per run (USD)** limits spending across all
 steps in one run. **Total budget (USD)** limits accumulated spending across all
@@ -1597,16 +1596,9 @@ the budget before its usage arrives, so these are not provider billing caps.
 Budgeted runs also stop when REL cannot determine or save their cost. Increase
 an exhausted total budget to allow more runs.
 
-When creating or editing an Action, **Starting URL** optionally specifies the
-page to open before the first step. Enter a complete `http://` or `https://` URL,
-or leave it blank to use the Session's current page. REL opens it in the Action's
-Session once per run, before executing its prompt steps. Later steps continue
-from the page reached by the preceding step. Navigation failures use the Action's
-**On Error** setting.
-
 Use the sidebar's **Actions** section to edit, run, or delete saved work.
-Each app Action owns its prompt steps, trigger, completion behavior, and run
-history and runs in Default. Session-installed work also remains available in
+Project Actions normally run in Default. Built-in events run in their own
+Sessions. Session-installed work also remains available in
 the session's Actions panel. **Settings → Actions** manages reusable definitions and their profile
 attachments. See [reusable Actions](#case-studies-and-reusable-actions) for imports
 and destination selection.
@@ -1614,22 +1606,25 @@ and destination selection.
 Schedules, incoming webhooks, and built-in browser events execute the same saved
 app Action. Editing it updates the work performed by its triggers. REL runs
 at most one execution per Action at a time, including manual runs.
-Existing Actions retain their IDs and webhook routing.
+Editing an Action preserves its ID and webhook routing.
 
 ### Editing an Action
 
-Use **New → Add Action** to create work, including when no session is selected.
-The editor saves an app-owned record using Default; library definitions remain
-separate.
+Use **New → Add Action** to create an Action. Set its **Name** and **Enabled**
+state. **When** defaults to **Manual**. Choose **Schedule**, **Repeat every**,
+or **Event** for automatic runs. Disabling an Action pauses automatic triggers.
+You can still run it manually.
 
-Start with the prompt steps and use **Add Step** for additional prompts. Steps
-run in order in the same Session. Set the **Name** and **Enabled** state.
-**When** defaults to **Manual**; choose **Schedule**, **Repeat every**, or **Event**
-for automatic execution. A Manual Action runs only through an explicit run.
-Disabling an Action pauses automatic triggers; it can still run manually.
+Choose **Add Step → Open URL** to open an HTTP or HTTPS page anywhere in the
+sequence. Enter the full address without credentials. Choose **Add Step → Prompt**
+to give REL instructions. Use the arrows to reorder steps. For example, open an
+orders page, ask REL to summarize outstanding orders, then open the shipping
+page. Each step starts where the previous step finished. Navigation failures
+follow the **On Error** setting.
 
 Under **When finished**, select **Shortcut**, **Webhook**, native **WhatsApp**, or
 any combination. Selected destinations receive the final step's response.
+If the last step opens a URL, they receive confirmation with the address.
 Delivery failures remain visible and mark the run as failed. Cancellation stops
 remaining delivery.
 
@@ -1639,14 +1634,27 @@ Cancellation and spending-budget limits still stop the run.
 
 ### Built-in events
 
-In the Action editor, choose **When → Event**, then **Page Changed**,
-**Notification Received**, or both. Switching a new Action to Event initially
-selects Page Changed. Events use the Action's own Session. Page Changed fires
-when its URL changes, including same-document URL changes. It does
-not watch arbitrary DOM mutations or compare page contents. Notification
-Received fires when that session displays an allowed website notification.
-Website notification permissions still apply. Notification Actions are separate
-from sharing notifications with the agent's recent-notifications feed.
+Choose **When → Event**, then enable **Page Changed**, **Notification Received**,
+or both. For each event, select a **Profile** and enter a **Page URL**. Saving
+an enabled Action creates a dedicated Session for each event in the Project.
+REL opens the page before it starts listening. You can sign in or grant website
+permissions in that Session.
+
+- **Page Changed** runs when the Session's URL changes, including navigation
+  within the same document. Edits to page content alone do not trigger it.
+- **Notification Received** runs when the Session displays an allowed website
+  notification. Sharing notifications with the agent is optional.
+
+Right-click the Action in the sidebar or the Session’s Actions panel and
+choose **Disable Event** to pause its triggers. The row dims. You can still
+edit it or choose **Run Now**. Choose **Enable Event** to resume watching.
+If both events are selected, the command applies to both.
+
+Each event runs all steps in the Session it created, even when another tab is
+selected. REL reuses that Session after a restart or when you disable and
+re-enable the Action. Changing the page URL opens the new address in the same
+Session. Changing the Profile creates a new Session. If you close an event's
+Session, save the enabled Action again to create a replacement.
 
 Events pass the source session and URL or notification details as untrusted
 data after the saved prompt. Event content cannot select the Action or its
@@ -1657,8 +1665,9 @@ and are not replayed after restarting REL.
 
 ## Scheduled prompts
 
-In a Session's Action editor, choose **When → Schedule** to run on selected
-weekdays at a local time, or **When → Repeat every** to run at a fixed interval.
+Choose **When → Schedule**. Under **Days**, select one or more weekdays, then
+set **Time** in the Mac's local time zone. For a fixed interval, choose
+**When → Repeat every**.
 The repeat interval defaults to **30 minutes**. Enter any whole number from
 1 to 10,080 minutes (one week). The Actions table shows the interval, and editing
 an Action restores its saved repeat setting. REL Free supports one scheduled
@@ -1695,7 +1704,7 @@ Open **REL → Settings… → Notifications** in the Browser section to control
 **Send notifications to the agent** and inspect recent shared website notifications.
 Sharing is off by default. Websites must first receive permission to send
 notifications. Sharing adds untrusted website data to the feed. To start a turn automatically,
-enable **Notification Received** in that Session's Action editor.
+configure a [Notification Received event](#built-in-events) in the Action editor.
 
 The page refreshes automatically and shows up to 256 shared notifications, newest
 first, with each notification's origin, title, body, session ID, and display time.
